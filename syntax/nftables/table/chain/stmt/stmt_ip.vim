@@ -135,7 +135,7 @@ syn match  nft_stmt_ip_payload_expr_ip_hdr_expr_close_scope_ip_primary_expr_cons
 "
 " 'rule'
 hi link   nft_stmt_declarative_keyword_ip  nftHL_Statement
-syn match nft_stmt_declarative_keyword_ip  '\vip\ze[ \t]' skipwhite contained
+syn match nft_stmt_declarative_keyword_ip  '\v$[ \t]{0,16}\zsip\ze[ \t]' skipwhite contained
 \ nextgroup=
 \    nft_ip_hdr_expr_ip_hdr_field_keyword_hdrversion,
 \    nft_ip_hdr_expr_ip_hdr_field_keyword_hdrlength,

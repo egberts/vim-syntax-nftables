@@ -59,6 +59,26 @@ syn match nft_arp_hdr_expr_arp_hdr_field_addrs '\v(saddr|daddr)' skipwhite conta
 \    nft_arp_hdr_expr_arp_hdr_field_addr_keyword_ether,
 \    nft_arp_hdr_expr_arp_hdr_field_addr_keyword_ip
 
+
+
+hi link   nft_arp_hdr_operation_code_keyword_request nftHL_Define
+syn match nft_arp_hdr_operation_code_keyword_request '\vrequest' skipwhite contained
+
+hi link   nft_arp_hdr_operation_code_keyword_reply nftHL_Define
+syn match nft_arp_hdr_operation_code_keyword_reply '\vreply' skipwhite contained
+
+hi link    nft_arp_hdr_expr_close_scope_arp_constant_expr_operation_code_block nftHL_BlockDelimitersDevices
+syn region nft_arp_hdr_expr_close_scope_arp_constant_expr_operation_code_block  start='{' end='}' skipwhite keepend oneline contained
+\ contains=
+\   nft_arp_hdr_operation_code_keyword_request,
+\   nft_arp_hdr_operation_code_keyword_reply
+\ nextgroup=
+\    @nft_c_stmt,
+\    nft_common_block_stmt_separator,
+\    nft_UnexpectedSemicolon,
+\    nft_UnexpectedEOS,
+\    nft_Error
+
 hi link   nft_arp_hdr_expr_close_scope_arp_constant_expr_operation_code_keyword_request nftHL_Define
 syn match nft_arp_hdr_expr_close_scope_arp_constant_expr_operation_code_keyword_request '\vrequest' skipwhite contained
 
@@ -71,7 +91,8 @@ syn match nft_arp_hdr_expr_arp_hdr_field_keyword_operation '\voperation' skipwhi
 \ nextgroup=
 \    nft_arp_hdr_expr_close_scope_arp_constant_expr_operation_code_keyword_request,
 \    nft_arp_hdr_expr_close_scope_arp_constant_expr_operation_code_keyword_reply,
-\    nft_arp_hdr_expr_close_scope_arp_constant_expr_int_hex_16b
+\    nft_arp_hdr_expr_close_scope_arp_constant_expr_int_hex_16b,
+\    nft_arp_hdr_expr_close_scope_arp_constant_expr_operation_code_block
 
 hi link   nft_arp_hdr_expr_arp_hdr_field_keyword_htype nftHL_Substatement
 syn match nft_arp_hdr_expr_arp_hdr_field_keyword_htype '\vhtype' skipwhite contained

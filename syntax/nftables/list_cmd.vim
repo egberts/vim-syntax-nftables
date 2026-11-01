@@ -538,8 +538,37 @@ hi link   nft_base_cmd_list_keyword_hooks nftHL_Statement
 syn match nft_base_cmd_list_keyword_hooks "hooks" skipwhite contained
 \ nextgroup=
 \    nft_list_cmd_keyword_hooks_basehook_spec_ruleset_spec_family_spec_explicit,
-\    nft_list_cmd_keyword_hooks_basehook_spec_basehook_device_name
+\    nft_list_cmd_keyword_hooks_basehook_spec_basehook_device_name_keyword_device
 
+
+hi link   nft_list_cmd_keyword_counter_chain_identifier nftHL_Identifier
+syn match nft_list_cmd_keyword_counter_chain_identifier "\v[a-zA-Z][a-zA-Z0-9_\-]{0,63}" skipwhite contained
+\ nextgroup=
+\    nft_Semicolon,
+\    nft_EOS,
+\    nft_Error
+
+hi link   nft_list_cmd_keyword_counter_table_identifier nftHL_Identifier
+syn match nft_list_cmd_keyword_counter_table_identifier "\v[a-zA-Z][a-zA-Z0-9_\-]{0,63}" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_counter_chain_identifier,
+\    nft_Semicolon,
+\    nft_Error
+
+" 'list' 'counter' 'ip6'
+" family_spec_explicit->family_spec->ruleset_spec->basehook_spec->'counter'->list_cmd->'list'->base_cmd->line
+hi link   nft_list_cmd_keyword_counter_family_spec_explicit nftHL_Family
+syn match nft_list_cmd_keyword_counter_family_spec_explicit "\v(bridge|netdev|inet|arp|ip6|ip)" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_counter_table_identifier
+
+" 'list' 'counter'
+" 'counter'->list_cmd->'list'->base_cmd->line
+hi link   nft_base_cmd_list_keyword_counter nftHL_Statement
+syn match nft_base_cmd_list_keyword_counter "counter" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_counter_family_spec_explicit,
+\    nft_list_cmd_keyword_counter_table_identifier
 
 " 'list'->base_cmd->line
 hi link   nft_base_cmd_keyword_list nftHL_Command
@@ -552,6 +581,7 @@ syn match nft_base_cmd_keyword_list "list" skipwhite contained
 \    nft_base_cmd_list_set_map_meter_end,
 \    nft_base_cmd_list_keyword_flowtables,
 \    nft_base_cmd_list_keyword_flowtable,
+\    nft_base_cmd_list_keyword_counter,
 \    nft_base_cmd_list_keyword_flow,
 \    nft_base_cmd_list_keyword_ct,
 \    nft_base_cmd_list_keyword_hooks,

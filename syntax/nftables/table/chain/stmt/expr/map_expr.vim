@@ -42,7 +42,8 @@ syn match nft_map_expr_rhs_expr_concat_rhs_expr 'x' skipwhite contained
 hi link    nft_map_expr_rhs_expr_set_expr nftHL_BlockDelimitersSet
 syn region nft_map_expr_rhs_expr_set_expr start=+{+ end=+}+ skipwhite skipnl contained
 \ nextgroup=
-\    nft_stmt_fwd_stmt_keyword_fwd,
+\    nft_stmt_dup_expr_keyword_dup,
+\    nft_stmt_fwd_expr_keyword_fwd,
 \    @nft_c_base_cmd_add_cmd_rule_alloc_stmt_cluster
 
 hi link   nft_map_expr_rhs_expr_set_ref_symbol_expr nftHL_Keyword

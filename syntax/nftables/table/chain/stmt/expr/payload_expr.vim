@@ -1161,6 +1161,7 @@ syn match nft_payload_expr_icmp_hdr_expr_keyword_icmp '\vicmp\ze[ \t]' skipwhite
 \    nft_icmp_hdr_expr_keyword_type,
 \    nft_payload_expr_icmp_keyword_mtu,
 \    nft_payload_expr_icmp_keyword_id,
+\    @nft_c_primary_stmt_expr,
 \    nft_Error
 " ************************* END icmp' expression *************************
 

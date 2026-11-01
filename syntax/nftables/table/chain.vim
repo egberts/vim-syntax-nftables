@@ -134,7 +134,21 @@ syn match nft_add_cmd_chain_spec_identifier '\v[a-zA-Z][a-zA-Z0-9_\-]{0,63}' ski
 \    nft_add_cmd_keyword_chain_chain_block_delimiters,
 \    nft_EOS,
 \    nft_UnexpectedSemicolon,
-\    nfft_Error
+\    nft_Error
+
+
+hi link   nft_add_cmd_chain_spec_table_spec_family_spec_family_spec_explicit nftHL_Family
+syn match nft_add_cmd_chain_spec_table_spec_family_spec_family_spec_explicit '\v(bridge|netdev|inet|arp|ip6|ip)' skipwhite contained
+\ nextgroup=
+\    nft_add_cmd_chain_spec_table_spec_identifier,
+\    nft_UnexpectedVariableName,
+\    nft_UnexpectedNonIdentifier,
+\    nft_UnexpectedAtSymbol,
+\    nft_UnexpectedCurlyBrace,
+\    nft_UnexpectedNewLine,
+\    nft_UnexpectedSymbol,
+\    nft_UnexpectedSemicolon,
+\    nft_Error
 
 hi link   nft_add_cmd_chain_spec_table_spec_identifier nftHL_Identifier
 syn match nft_add_cmd_chain_spec_table_spec_identifier '\v[a-zA-Z][a-zA-Z0-9_\-]{0,63}' skipwhite contained
@@ -149,18 +163,6 @@ syn match nft_add_cmd_chain_spec_table_spec_identifier '\v[a-zA-Z][a-zA-Z0-9_\-]
 \    nft_UnexpectedSemicolon,
 \    nft_Error
 
-hi link   nft_add_cmd_chain_spec_table_spec_family_spec_family_spec_explicit nftHL_Family
-syn match nft_add_cmd_chain_spec_table_spec_family_spec_family_spec_explicit '\v(bridge|netdev|inet|arp|ip6|ip)' skipwhite contained
-\ nextgroup=
-\    nft_add_cmd_chain_spec_table_spec_identifier,
-\    nft_UnexpectedVariableName,
-\    nft_UnexpectedNonIdentifier,
-\    nft_UnexpectedAtSymbol,
-\    nft_UnexpectedCurlyBrace,
-\    nft_UnexpectedNewLine,
-\    nft_UnexpectedSymbol,
-\    nft_UnexpectedSemicolon,
-\    nft_Error
 
 " 'chain'->add_cmd->'add'->base_cmd->line
 hi link   nft_base_cmd_add_cmd_keyword_chain_declarative nftHL_Command

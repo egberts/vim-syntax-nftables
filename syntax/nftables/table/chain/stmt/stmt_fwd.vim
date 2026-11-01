@@ -34,8 +34,7 @@ try
   "
 
 
-
-"******************** BEGIN nat_stmt ******************************
+"******************** BEGIN fwd_stmt ******************************
 hi link   nft_fwd_stmt_keyword_to nftHL_Write
 syn match nft_fwd_stmt_keyword_to '\vto' skipwhite contained
 \ nextgroup=
@@ -44,21 +43,50 @@ syn match nft_fwd_stmt_keyword_to '\vto' skipwhite contained
 hi link   nft_fwd_stmt_nf_key_proto_keyword_ip nftHL_Define
 syn match nft_fwd_stmt_nf_key_proto_keyword_ip '\vip' skipwhite contained
 \ nextgroup=
-\    nft_fwd_stmt_keyword_to
+\    nft_fwd_stmt_keyword_to,
+\    nft_Error
 
 hi link   nft_fwd_stmt_nf_key_proto_keyword_ip6 nftHL_Define
 syn match nft_fwd_stmt_nf_key_proto_keyword_ip6 '\vip6' skipwhite contained
 \ nextgroup=
-\    nft_fwd_stmt_keyword_to
+\    nft_fwd_stmt_keyword_to,
+\    nft_Error
 
 hi link   nft_stmt_fwd_stmt_keyword_fwd nftHL_Statement
-syn match nft_stmt_fwd_stmt_keyword_fwd '\vfwd' skipnl skipwhite contained
+syn match nft_stmt_fwd_stmt_keyword_fwd '^\v[\t ]{0,16}\zsfwd' skipwhite contained
 \ nextgroup=
 \    nft_fwd_stmt_nf_key_proto_keyword_ip6,
 \    nft_fwd_stmt_nf_key_proto_keyword_ip,
 \    nft_fwd_stmt_keyword_to,
 \    nft_Error
-"******************** END nat_stmt ******************************
+"******************** END fwd_stmt ******************************
+
+"******************** BEGIN fwd_stmt_expr ******************************
+hi link   nft_fwd_stmt_expr_keyword_to nftHL_Write
+syn match nft_fwd_stmt_expr_keyword_to '\vto' skipwhite contained
+\ nextgroup=
+\    @nft_c_stmt_expr
+
+hi link   nft_fwd_stmt_expr_nf_key_proto_keyword_ip nftHL_Define
+syn match nft_fwd_stmt_expr_nf_key_proto_keyword_ip '\vip' skipwhite contained
+\ nextgroup=
+\    nft_fwd_stmt_expr_keyword_to
+
+hi link   nft_fwd_stmt_expr_nf_key_proto_keyword_ip6 nftHL_Define
+syn match nft_fwd_stmt_expr_nf_key_proto_keyword_ip6 '\vip6' skipwhite contained
+\ nextgroup=
+\    nft_fwd_stmt_expr_keyword_to
+
+hi link   nft_stmt_fwd_expr_keyword_fwd nftHL_Statement
+syn match nft_stmt_fwd_expr_keyword_fwd '\vfwd' skipwhite contained
+\ nextgroup=
+\    nft_fwd_stmt_expr_nf_key_proto_keyword_ip6,
+\    nft_fwd_stmt_expr_nf_key_proto_keyword_ip,
+\    nft_fwd_stmt_expr_keyword_to,
+\    nft_Error
+"******************** END fwd_stmt_expr ******************************
+
+
 
   for s:this_semantic_file in s:stmt_fwd_list_filepaths_semantic_later
     call nftables#syntax#log('OK', 'Loading ' . s:this_semantic_file)

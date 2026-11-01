@@ -143,6 +143,13 @@
 " Early exit if syntax is already loaded to prevent redefinition.
 " Ensures LL(1) syntax rules are not duplicated, maintaining determinism.
 scriptencoding utf-8
+set redrawtime=10000
+
+if exists("g:nftables_profile")
+  echom "g:nftables_profile enabled."
+  " syntime clear
+  syntime on
+endif
 
 if exists("b:current_syntax")
   unlet! b:current_syntax
@@ -389,9 +396,18 @@ if v:version >= 508
   hi def link nftHL_Unit        MoreMsg
 
   hi def link nftHL_Verdict     Underlined
+  hi def link nftHL_VerdictAccept Red
   hi def link nftHL_Hook        Type
   hi def link nftHL_Delimiters  Normal
   hi def link nftHL_BlockDelimiters Normal
+
+  hi nftHL_VerdictAccept guifg=#00ff00 ctermfg=10
+  hi nftHL_VerdictDrop  guifg=#ff0000 ctermfg=9
+  hi nftHL_VerdictContinue  guifg=#ffffff ctermfg=1
+  hi nftHL_VerdictGoto  guifg=#ff0000 ctermfg=9
+  hi nftHL_VerdictJump  guifg=#ffffff ctermfg=1
+  hi nftHL_VerdictReturn  guifg=#ffffff ctermfg=1
+
 endif
 
 " Main syntax definitions for core nftables keywords and patterns.
@@ -426,8 +442,8 @@ if nft_obtained_background2 ==# 'dark'
   hi def nftHL_BlockDelimitersSecMark  ctermfg=LightYellow ctermbg=Black cterm=NONE
   hi def nftHL_BlockDelimitersSynProxy  ctermfg=DarkGrey guifg=#118100 ctermbg=Black cterm=NONE
   hi def nftHL_BlockDelimitersMeter  ctermfg=Red guifg=#720000 ctermbg=Black cterm=NONE
-  hi def nftHL_BlockDelimitersDevices  ctermfg=Blue guifg=#303030 ctermbg=Black cterm=NONE
-  hi def nftHL_BlockDelimitersVerdict  ctermfg=Red guifg=#ff553e ctermbg=Black cterm=NONE
+  hi def nftHL_BlockDelimitersDevices  ctermfg=LightRed guifg=LightRed ctermbg=Black cterm=NONE
+  hi def nftHL_BlockDelimitersVerdict  ctermfg=Red guifg=#2f252e ctermbg=Black cterm=NONE
   hi def nftHL_Command      guifg=#ffe7ac guibg=NONE ctermfg=227 ctermbg=NONE cterm=bold gui=bold
   hi def nftHL_Statement    guifg=#ffdb82 guibg=NONE ctermfg=227 ctermbg=NONE cterm=bold gui=bold
   hi def nftHL_Substatement guifg=#ffcf55 guibg=NONE ctermfg=214 ctermbg=NONE

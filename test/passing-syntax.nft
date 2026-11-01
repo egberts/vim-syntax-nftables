@@ -860,6 +860,7 @@ add rule filter input tcp dport 80 counter name "http"  # nftables manpage ;
 add table table_id2
 add counter table_id2 chain_id2
 list counter table_id2 chain_id2
+list counter bridge table_id2 chain_id2
 reset counter table_id counter_id
 reset counter table_id  chain_id  ;
 reset counter table_id2 chain_id2
