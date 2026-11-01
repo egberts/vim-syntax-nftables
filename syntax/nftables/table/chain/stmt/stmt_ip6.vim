@@ -122,7 +122,7 @@ syn match  nft_stmt_ip6_payload_expr_ip6_hdr_expr_close_scope_ip6_primary_expr_c
 "
 " 'rule'
 hi link   nft_stmt_declarative_keyword_ip6  nftHL_Statement
-syn match nft_stmt_declarative_keyword_ip6  '\vip6\ze[ \t]' skipwhite contained
+syn match nft_stmt_declarative_keyword_ip6  '\v$[ \t]{0,16}\zsip6\ze[ \t]' skipwhite contained
 \ nextgroup=
 \    nft_add_cmd_rule_rule_alloc_stmt_primary_stmt_expr_payload_expr_ip6_hdr_expr_ip6_hdr_field_keyword_flowlabel,
 \    nft_add_cmd_rule_rule_alloc_stmt_primary_stmt_expr_payload_expr_ip6_hdr_expr_ip6_hdr_field_keyword_hoplimit,
@@ -161,7 +161,7 @@ syn match nft_add_rule_imperative_keyword_ip6  '\vip6\ze[ \t]' skipwhite contain
 
 
 hi link   nft_stmt_keyword_ip6 nftHL_Statement
-syn match nft_stmt_keyword_ip6 '\vip6\ze[ \t]' skipwhite contained
+syn match nft_stmt_keyword_ip6 '\v$[ \t]{0,16}\zsip6\ze[ \t]' skipwhite contained
 \ nextgroup=
 \    nft_add_cmd_rule_rule_alloc_stmt_primary_stmt_expr_payload_expr_ip6_hdr_expr_ip6_hdr_field_keyword_flowlabel,
 \    nft_add_cmd_rule_rule_alloc_stmt_primary_stmt_expr_payload_expr_ip6_hdr_expr_ip6_hdr_field_keyword_hoplimit,

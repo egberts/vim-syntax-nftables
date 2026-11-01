@@ -51,7 +51,7 @@ syn match nft_verdict_expr_keyword_continue "\vcontinue\ze[ \t\n;]" skipwhite co
 \ nextgroup=
 \    @nft_c_stmt
 
-hi link   nft_verdict_expr_keyword_accept nftHL_Statement
+hi link   nft_verdict_expr_keyword_accept nftHL_VerdictAccept
 syn match nft_verdict_expr_keyword_accept '\vaccept\ze[ \t;\n]' skipwhite contained
 \ nextgroup=
 \    @nft_c_stmt
@@ -61,7 +61,7 @@ syn match nft_verdict_expr_keyword_return '\vreturn\ze[ \t;\n]' skipwhite contai
 \ nextgroup=
 \    @nft_c_stmt
 
-hi link   nft_verdict_expr_keyword_drop nftHL_Statement
+hi link   nft_verdict_expr_keyword_drop nftHL_VerdictDrop
 syn match nft_verdict_expr_keyword_drop '\vdrop\ze[ \t;\n]' skipwhite contained
 \ nextgroup=
 \    @nft_c_stmt
@@ -72,6 +72,7 @@ syn cluster nft_c_verdict_expr
 \    nft_verdict_expr_keyword_continue,
 \    nft_verdict_expr_keyword_accept,
 \    nft_verdict_expr_keyword_return,
+\    nft_verdict_expr_keyword_drop,
 \    nft_verdict_stmt_verdict_expr_keyword_jump,
 \    nft_verdict_stmt_verdict_expr_keyword_goto
 

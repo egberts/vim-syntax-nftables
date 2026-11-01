@@ -49,7 +49,7 @@ syn match nft_verdict_map_stmt_keyword_vmap '\vvmap\ze[ \t]' skipwhite contained
 \    nft_Error
 
 
-hi link   nft_verdict_stmt_verdict_expr_keyword_goto nftHL_Statement
+hi link   nft_verdict_stmt_verdict_expr_keyword_goto nftHL_VerdictGoto
 syn match nft_verdict_stmt_verdict_expr_keyword_goto '\vgoto\ze[ \t\n]' skipwhite contained
 \ nextgroup=
 \    nft_verdict_expr_chain_expr_variable_expr,
@@ -57,7 +57,7 @@ syn match nft_verdict_stmt_verdict_expr_keyword_goto '\vgoto\ze[ \t\n]' skipwhit
 \    nft_chain_stmt_block_delimiters,
 \    nft_rule_cluster_Error
 
-hi link   nft_verdict_stmt_verdict_expr_keyword_jump nftHL_Statement
+hi link   nft_verdict_stmt_verdict_expr_keyword_jump nftHL_VerdictJump
 syn match nft_verdict_stmt_verdict_expr_keyword_jump '\vjump\ze[ \t]' keepend skipwhite contained
 \ nextgroup=
 \    nft_verdict_expr_chain_expr_variable_expr,

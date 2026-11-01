@@ -45,8 +45,14 @@ syn match nft_add_cmd_keyword_table_table_block_chain_chain_block_separator /;/ 
 
 
 " chain_policy->policy_expr->'policy'->policy_spec->chain_block->'{'->
-hi link   nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy Type
-syn match nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy "\v(accept|drop)" skipwhite contained
+hi link   nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy_keyword_accept nftHL_VerdictAccept
+syn match nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy_keyword_accept "\vaccept" skipwhite contained
+\ nextgroup=
+\    nft_MissingSemicolon,
+\    nft_add_cmd_keyword_table_table_block_chain_chain_block_separator
+
+hi link   nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy_keyword_drop nftHL_VerdictDrop
+syn match nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy_keyword_drop "\vdrop" skipwhite contained
 \ nextgroup=
 \    nft_MissingSemicolon,
 \    nft_add_cmd_keyword_table_table_block_chain_chain_block_separator,
@@ -58,7 +64,8 @@ syn match nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_e
 " policy_expr->'policy'->policy_spec->chain_block->'{'->
 syn cluster nft_c_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr
 \ contains=
-\    nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy,
+\    nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy_keyword_accept,
+\    nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy_keyword_drop,
 \    nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_variable_expr
 
 hi link   nft_add_cmd_keyword_table_table_block_chain_chain_block_policy_spec_keyword_policy nftHL_Command
