@@ -27,6 +27,7 @@ let s:expr_list_filepaths_semantic_early = [
 \    'table/chain/stmt/expr/keyword_expr.vim',
 \    'table/chain/stmt/expr/payload_raw_expr.vim',
 \    'table/chain/stmt/expr/payload_expr.vim',
+\    'table/chain/stmt/expr/tunnel_expr.vim',
 \    'table/chain/stmt/expr/primary_expr.vim'
 \    ]
 " 'meta_expr' before 'ip_hdr_expr', so that 'ip length' is done by 'ip_hdr_expr'

@@ -433,12 +433,22 @@ syn match nft_base_cmd_destroy_delete_cmds_keyword_synproxy '\vsynproxy\ze[ \t]'
 \    nft_UnexpectedEOS,
 \    nft_Error
 
+hi link   nft_base_cmd_destroy_delete_cmds_keyword_tunnel nftHL_Statement
+syn match nft_base_cmd_destroy_delete_cmds_keyword_tunnel '\vtunnel\ze[ \t]' skipwhite contained
+\ nextgroup=
+\    nft_delete_cmd_obj_or_id_spec_obj_spec_table_spec_family_spec_family_spec_explicit,
+\    nft_delete_cmd_obj_or_id_spec_obj_spec_table_spec_identifier,
+\    nft_UnexpectedSemicolon,
+\    nft_UnexpectedEOS,
+\    nft_Error
+
 
 " 'delete'->base_cmd->line
 hi link   nft_base_cmd_keyword_delete nftHL_Command
 syn match nft_base_cmd_keyword_delete '\vdelete\ze[ \t]' skipwhite contained
 \ nextgroup=
 \    nft_base_cmd_destroy_delete_cmds_keyword_flowtable,
+\    nft_base_cmd_destroy_delete_cmds_keyword_tunnel,
 \    nft_base_cmd_destroy_delete_cmds_keyword_synproxy,
 \    nft_base_cmd_destroy_delete_cmds_keyword_elements,
 \    nft_base_cmd_delete_cmd_keyword_chain,
@@ -459,6 +469,7 @@ hi link   nft_base_cmd_keyword_destroy nftHL_Command
 syn match nft_base_cmd_keyword_destroy '\vdestroy\ze[ \t]' skipwhite contained
 \ nextgroup=
 \    nft_base_cmd_destroy_delete_cmds_keyword_flowtable,
+\    nft_base_cmd_destroy_delete_cmds_keyword_tunnel,
 \    nft_base_cmd_destroy_delete_cmds_keyword_synproxy,
 \    nft_base_cmd_destroy_delete_cmds_keyword_elements,
 \    nft_base_cmd_destroy_cmd_keyword_chain,

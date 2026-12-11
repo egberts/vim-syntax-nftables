@@ -943,6 +943,7 @@ syn match nft_line '^\v\s{0,63}'
 \ nextgroup=
 \    nft_base_cmd_keyword_describe,
 \    nft_common_block_keyword_redefine,
+\    nft_base_cmd_add_cmd_keyword_tunnel,
 \    nft_base_cmd_add_cmd_keyword_synproxy,
 \    nft_common_block_keyword_undefine,
 \    nft_base_cmd_add_cmd_keyword_counter,

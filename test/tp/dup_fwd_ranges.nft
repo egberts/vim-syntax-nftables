@@ -1,0 +1,24 @@
+
+
+define dev = "1"-"2"
+
+table netdev t {
+-   chain c {
+-   -   fwd ip
+-   -   fwd ip to 1-2 device eth0
+-   -   fwd ip6 to 1-2 device eth0
+-   -   dup to 1-2
+-   -   dup to 1-2 device eth0
+
+-   -   fwd to 1-2
+-   -   fwd to 1-2
+
+-   }
+}
+
+table ip t {
+-   chain c {
+-   -   dup to 1-2 device $dev
+-   }
+}
+

@@ -34,6 +34,17 @@ try
   "
 
 
+" **************** BEGIN 'create tunnel' ***************************
+hi link   nft_create_cmd_keyword_tunnel nftHL_Command
+syn match nft_create_cmd_keyword_tunnel "tunnel" skipwhite contained
+\ nextgroup=
+\    nft_tunnel_cmd_obj_spec_table_spec_family_spec_explicit,
+\    nft_tunnel_cmd_obj_spec_table_spec_identifier,
+\    nft_UnexpectedSemicolon,
+\    nft_UnexpectedEOS,
+\    nft_Error
+" **************** END 'create tunnel' ***************************
+
 " **************** BEGIN 'create synproxy' ***************************
 hi link   nft_create_cmd_keyword_synproxy nftHL_Command
 syn match nft_create_cmd_keyword_synproxy "synproxy" skipwhite contained
@@ -127,6 +138,7 @@ hi link   nft_base_cmd_keyword_create nftHL_Command
 syn match nft_base_cmd_keyword_create 'create' skipwhite contained
 \ nextgroup=
 \    nft_base_cmd_add_cmd_keyword_flowtable,
+\    nft_create_cmd_keyword_tunnel,
 \    nft_create_cmd_keyword_synproxy,
 \    nft_base_cmd_add_cmd_keyword_counter,
 \    nft_get_et_al_cmd_keyword_elements,

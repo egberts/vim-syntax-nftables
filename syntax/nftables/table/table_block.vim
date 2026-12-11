@@ -3,6 +3,7 @@
 "
 let s:list_filepaths_semantic_early = [
 \    'table/table_block/table_block_flowtable.vim',
+\    'table/table_block/table_block_tunnel.vim',
 \    'table/table_block/table_block_synproxy.vim',
 \    'table/table_block/table_block_counter.vim',
 \    'table/table_block/table_block_secmark.vim',
@@ -91,6 +92,7 @@ syn region nft_add_cmd_keyword_table_table_block_delimiters start='\v\s+\zs\{' e
 \    nft_add_cmd_keyword_table_table_options_comment_spec_keyword_comment,
 \    nft_common_block_keyword_include,
 \    nft_add_cmd_table_block_keyword_synproxy,
+\    nft_add_cmd_table_block_keyword_tunnel,
 \    nft_add_cmd_table_block_keyword_secmark,
 \    nft_common_block_keyword_define,
 \    nft_add_cmd_table_block_keyword_chain,

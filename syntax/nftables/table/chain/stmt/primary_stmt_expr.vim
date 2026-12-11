@@ -119,6 +119,7 @@ syn cluster nft_c_primary_stmt_expr
 \    nft_payload_expr_ct_expr_keyword_ct,
 \    nft_stmt_declarative_keyword_ip,
 \    payload_expr_nft_rt_expr_keyword_rt,
+\    nft_tunnel_expr_keyword_tunnel,
 \    nft_payload_expr_th_hdr_expr_keyword_th,
 \    nft_payload_expr_payload_raw_expr_keyword_at,
 \    nft_stmt_primary_stmt_expr_symbol_expr_variable_expr,

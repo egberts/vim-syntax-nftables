@@ -148,9 +148,9 @@ syn match nft_list_cmd_keywords_sets_et_al_keyword_table "table" skipwhite conta
 \    nft_UnexpectedEOS,
 \    nft_Error
 
-" 'list' ('sets'|'counters'|'quotas'|'limits'|'secmarks'|'synproxys')
+" 'list' ('sets'|'counters'|'quotas'|'limits'|'secmarks'|'synproxys'|'tunnels')
 hi link   nft_base_cmd_list_keywords_sets_et_al_end nftHL_Substatement
-syn match nft_base_cmd_list_keywords_sets_et_al_end "\v(sets|counters|quotas|limits|synproxys)" skipwhite contained
+syn match nft_base_cmd_list_keywords_sets_et_al_end "\v(sets|counters|quotas|limits|synproxys|tunnels)" skipwhite contained
 \ nextgroup=
 \    nft_list_cmd_keywords_sets_et_al_ruleset_spec,
 \    nft_list_cmd_keywords_sets_et_al_keyword_table
@@ -187,9 +187,9 @@ syn cluster nft_c_list_cmd_set_spec_end
 \    nft_list_set_table_spec_identifier_string,
 \    nft_list_set_spec_family_spec_explicit
 
-" 'list' ('counter'|'quota'|'limit'|'secmark'|'synproxy') obj_spec
+" 'list' ('counter'|'quota'|'limit'|'secmark'|'synproxy'|'tunnel') obj_spec
 hi link   nft_list_cmd_keywords_counter_et_al_obj_spec nftHL_Statement
-syn match nft_list_cmd_keywords_counter_et_al_obj_spec "\v(counter|quota|limit|secmark|synproxy)\ze " skipwhite contained
+syn match nft_list_cmd_keywords_counter_et_al_obj_spec "\v(counter|quota|limit|secmark|synproxy|tunnel)\ze " skipwhite contained
 \ nextgroup=
 \    @nft_c_list_cmd_set_spec_end,
 \    nft_UnexpectedSemicolon,
@@ -570,6 +570,39 @@ syn match nft_base_cmd_list_keyword_counter "counter" skipwhite contained
 \    nft_list_cmd_keyword_counter_family_spec_explicit,
 \    nft_list_cmd_keyword_counter_table_identifier
 
+" 'list' 'tunnel' obj_spec
+hi link   nft_list_cmd_keyword_tunnel_obj_spec_identifier nftHL_Identifier
+syn match nft_list_cmd_keyword_tunnel_obj_spec_identifier "\v[a-zA-Z][a-zA-Z0-9_\-]{0,63}" skipwhite contained
+\ nextgroup=
+\    nft_Semicolon,
+\    nft_EOS,
+\    nft_Error
+
+hi link   nft_list_cmd_keyword_tunnel_table_identifier nftHL_Identifier
+syn match nft_list_cmd_keyword_tunnel_table_identifier "\v[a-zA-Z][a-zA-Z0-9_\-]{0,63}" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_tunnel_obj_spec_identifier,
+\    nft_Semicolon,
+\    nft_Error
+
+" 'list' 'tunnel' 'ip6'
+" family_spec_explicit->family_spec->ruleset_spec->basehook_spec->'tunnel'->list_cmd->'list'->base_cmd->line
+hi link   nft_list_cmd_keyword_tunnel_family_spec_explicit nftHL_Family
+syn match nft_list_cmd_keyword_tunnel_family_spec_explicit "\v(bridge|netdev|inet|arp|ip6|ip)" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_tunnel_table_identifier,
+\    nft_UnexpectedSemicolon,
+\    nft_UnexpectedEOS,
+\    nft_Error
+
+" 'list' 'tunnel'
+" 'tunnel'->list_cmd->'list'->base_cmd->line
+hi link   nft_base_cmd_list_keyword_tunnel nftHL_Statement
+syn match nft_base_cmd_list_keyword_tunnel "\vtunnel\ze[ \t]" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_tunnel_family_spec_explicit,
+\    nft_list_cmd_keyword_tunnel_table_identifier
+
 " 'list'->base_cmd->line
 hi link   nft_base_cmd_keyword_list nftHL_Command
 syn match nft_base_cmd_keyword_list "list" skipwhite contained
@@ -582,6 +615,7 @@ syn match nft_base_cmd_keyword_list "list" skipwhite contained
 \    nft_base_cmd_list_keyword_flowtables,
 \    nft_base_cmd_list_keyword_flowtable,
 \    nft_base_cmd_list_keyword_counter,
+\    nft_base_cmd_list_keyword_tunnel,
 \    nft_base_cmd_list_keyword_flow,
 \    nft_base_cmd_list_keyword_ct,
 \    nft_base_cmd_list_keyword_hooks,

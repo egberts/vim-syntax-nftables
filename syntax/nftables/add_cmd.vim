@@ -4,6 +4,7 @@
 let s:add_cmd_list_filepaths_semantic_early = [
 \    'add/add_rule_cmd.vim',
 \    'add/add_flowtable_cmd.vim',
+\    'add/add_tunnel_cmd.vim',
 \    'add/add_synproxy_cmd.vim',
 \    'add/add_elements_cmd.vim',
 \    'add/add_counter_cmd.vim',
@@ -60,6 +61,7 @@ call nftables#syntax#define_match(
 \    'nft_base_cmd_keyword_add',
 \    [],
 \    ['nft_base_cmd_add_cmd_keyword_flowtable',
+\     'nft_base_cmd_add_cmd_keyword_tunnel',
 \     'nft_base_cmd_add_cmd_keyword_synproxy',
 \     'nft_base_cmd_add_cmd_rule_position_chain_spec_table_spec_family_spec_family_spec_explicit_keyword_bridge',
 \     'nft_base_cmd_add_cmd_keyword_elements',
