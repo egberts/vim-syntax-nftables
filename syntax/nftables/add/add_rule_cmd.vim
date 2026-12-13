@@ -1,7 +1,42 @@
-" File: add_rule_cmd.vim
-" Directory: custom/nftables/add/
-" In nftables v1.1.4, the **implied `rule` syntax** used at the top level of a script file (processed with `nft -f`) does not always require the `family_spec_explicit` (e.g., `ip`, `ip6`, `inet`) to avoid ambiguity, but its necessity depends on the context of the table and chain being referenced. I’ll analyze this based on `src/parser_bison.y` and clarify when `family_spec_explicit` is required, providing examples and referencing the grammar.
+" Vim syntax file for add_rule_cmd in nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-10-01
+" Last Change:  2025-11-11
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/syntax/nftables/add
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         add_rule_cmd.vim
+" Directory:    syntax/nftables/add/
+" Included by:  syntax/nftables/add_cmd.vim
+" Syntime:      n/a
 "
+" Description:
+"   Vim syntax rules for the nftables add rule command semantic element.
+"
+" Warnings:
+"   - Do not use 'containedin=', computationally expensive.
+"   - Do not add inline comments using a double-quote, it alters patterns.
+"   - Do not use 'keepend' except in the most innermost region blocks.
+"   - 'to', 'set', 'name' keywords ALL GOES thru `stmt_expr`
+"   - map_stmt_expr is semantic, not the TOKEN/keyword 'map'
+"
+" Vim Developer Notes:
+"   - always add '\v' to any OR-combo list in `syntax match`
+"   - place 'contained' keywords at EOL
+"   - strongly discourage use '?' in `match` statements, make multiple match statements
+"   - 'contains=' ordering MATTERS in `cluster` statements
+"   - inner-'region' benefits from 'keepend', not outer-regions.
+"   - ordering: between 'contains=' and 'nextgroup=', first one wins
+"   - ordering: within 'contains=' and 'nextgroup=', last one wins
+"   - no trailing commas allowed in 'contains=' / 'nextgroup=' lists
+"   - consider relocating inner_inet_expr to after th_hdr_expr
+"   - pair the 'highlight link'/'syntax match' together, in that order for minimal CPU burn and maximum maintainability
+"
+" Additional Notes:
+" In nftables v1.1.4, the **implied `rule` syntax** used at the top level of a script file (processed with `nft -f`) does not always require the `family_spec_explicit` (e.g., `ip`, `ip6`, `inet`) to avoid ambiguity, but its necessity depends on the context of the table and chain being referenced. I’ll analyze this based on `src/parser_bison.y` and clarify when `family_spec_explicit` is required, providing examples and referencing the grammar.
 "### Implied `rule` Syntax
 "- **Definition**: The implied `rule` syntax omits `add rule` or `rule`, specifying `<family> <table> <chain> <expr>` or `<table> <chain> <expr>` at the top level of a script.
 "- **Example**: `ip filter input ip protocol icmp accept` or `filter input ip protocol icmp accept`.
@@ -12,7 +47,6 @@
 "               $$ = cmd_alloc_rule_list(CMD_ADD, &$1->location, $1, $2);
 "           }
 "  ```
-"
 "### Role of `family_spec_explicit`
 "- **Definition**: `family_spec_explicit` is a non-terminal parsing the protocol family (`ip`, `ip6`, `inet`, `arp`, `bridge`, `netdev`).
 "  ```
@@ -35,7 +69,6 @@
 "             }
 "  ```
 "  - `family_spec_explicit` is optional; if omitted, the family defaults to `NFPROTO_UNSPEC` (unspecified).
-"
 "- **In `base_hook_stmt_list`**:
 "  - The `identifier` (chain name) and `stmt_list` (rule expression) are parsed, and the rule is added to the chain in the specified table.
 "  ```
@@ -47,31 +80,25 @@
 "                     $$ = rule_alloc(&@$, chain_spec_alloc(&@1, $1), $2);
 "                 }
 "  ```
-"
 "### Is `family_spec_explicit` Always Required?
 "- **Short Answer**: No, `family_spec_explicit` is not always required in the implied `rule` syntax at the top level of a script file. The parser allows `table_spec` to omit the family, defaulting to `NFPROTO_UNSPEC`, and the kernel resolves the family based on the table’s definition.
 "- **Conditions**:
 "  - **Required**: When multiple tables with the same name exist in different families (e.g., `ip filter` and `ip6 filter`), specifying `family_spec_explicit` avoids ambiguity.
 "  - **Not Required**: When the table name is unique across families or the context (e.g., chain or rule expression) implies the family, the parser and kernel can resolve it.
-"
 "### Analysis
 "- **Parser Behavior**:
 "  - If `family_spec_explicit` is omitted (e.g., `filter input ...`), `table_spec` sets `family = NFPROTO_UNSPEC`.
 "  - The kernel looks up the table by name (`identifier`) and uses its defined family.
 "  - If the table name is unique, no ambiguity arises.
 "  - If multiple tables share the name, the kernel may reject the rule or pick the first matching table unless the family is specified.
-"
 "- **Ambiguity**:
 "  - Ambiguity occurs only if the script defines multiple tables with the same name in different families (e.g., `table ip filter` and `table ip6 filter`).
 "  - In such cases, `family_spec_explicit` (e.g., `ip` or `ip6`) ensures the correct table is targeted.
-"
 "- **Rule Expression Context**: The rule’s expression (e.g., `ip protocol icmp`) can provide context. For example:
 "  - `ip protocol icmp` implies IPv4 (`ip` family).
 "  - The parser (`ip_expr : IP PROTOCOL expr`) and kernel validate the expression against the table’s family, reducing ambiguity.
-"
 "### Valid Examples
 "Below are examples showing when `family_spec_explicit` is required or optional, using your rule (`ip protocol vmap { tcp : jump tcp-chain, udp : jump udp-chain, icmp : jump icmp-chain }`).
-"
 "#### 1. `family_spec_explicit` Not Required (Unique Table Name)
 "**Script**:
 "```
@@ -85,13 +112,11 @@
 "}
 "filter input ip protocol vmap { tcp : jump tcp-chain, udp : jump udp-chain, icmp : jump icmp-chain }
 "```
-"
 "- **Explanation**:
 "  - `table_spec`: `filter` (no `family_spec_explicit`, defaults to `NFPROTO_UNSPEC`).
 "  - The kernel finds the `filter` table in the `ip` family (only one `filter` table exists).
 "  - The `ip protocol` expression implies IPv4, aligning with the table’s family.
 "  - **Valid**: No ambiguity, as `filter` is unique.
-"
 "#### 2. `family_spec_explicit` Required (Ambiguous Table Name)
 "**Script**:
 "```
@@ -110,13 +135,11 @@
 "}
 "ip filter input ip protocol vmap { tcp : jump tcp-chain, udp : jump udp-chain, icmp : jump icmp-chain }
 "```
-"
 "- **Explanation**:
 "  - `table_spec`: `ip filter`.
 "  - `family_spec_explicit`: `ip` is required to distinguish `ip filter` from `ip6 filter`.
 "  - Without `ip`, `filter input ...` would be ambiguous, as two `filter` tables exist.
 "  - **Valid**: `ip` ensures the rule targets the `ip filter` table.
-"
 "#### 3. `family_spec_explicit` Optional (Context Implies Family)
 "**Script**:
 "```
@@ -130,13 +153,11 @@
 "}
 "filter input ip protocol vmap { tcp : jump tcp-chain, udp : jump udp-chain, icmp : jump icmp-chain }
 "```
-"
 "- **Explanation**:
 "  - `table_spec`: `filter` (no `family_spec_explicit`).
 "  - The `inet filter` table supports both IPv4 and IPv6, and `ip protocol` implies IPv4.
 "  - The kernel validates the rule against the `inet` family, and no ambiguity arises.
 "  - **Valid**: The expression `ip protocol` provides sufficient context.
-"
 "### When is `family_spec_explicit` Required?
 "- **Required**:
 "  - Multiple tables with the same name exist in different families (e.g., `ip filter` and `ip6 filter`).
@@ -144,7 +165,6 @@
 "- **Not Required**:
 "  - The table name is unique across all families in the script.
 "  - The rule’s expression (e.g., `ip protocol`, `ip6 nexthdr`) implies a specific family compatible with the table.
-"
 "### Parsing Details
 "- **Grammar** (`parser_bison.y`):
 "  - Implied syntax: `base_cmd : table_spec base_hook_stmt_list`.
@@ -157,17 +177,15 @@
 "- **Semantic Action**:
 "  - `cmd_alloc_rule_list` creates a `struct cmd *` for adding the rule, using the table’s family (or `NFPROTO_UNSPEC` if unspecified).
 "- **Lines**: `table_spec` (~300–400), `base_hook_stmt_list` (~700–800).
-"
 "### Validation
 "- **Test**: Save examples as `rules.nft` and run `nft -f rules.nft --debug=parser`.
 "- **Error Case**: If two `filter` tables exist and `family_spec_explicit` is omitted, `nft` may fail with an error like `Could not process rule: Table 'filter' is ambiguous`.
-"
 "### Notes
 "- **Best Practice**: Include `family_spec_explicit` (e.g., `ip`, `inet`) for clarity and to avoid potential ambiguity, especially in scripts with multiple table families.
 "- **Output**: `nft -f -v` typically includes `family_spec_explicit` (e.g., `add rule ip filter ...`) for explicitness.
 "- **Source**: `parser_bison.y` (v1.1.4).
 "
-"
+
 let s:add_rule_cmd_list_filepaths_semantic_early = []
 let s:add_rule_cmd_list_filepaths_semantic_later = []
 

@@ -1,3 +1,28 @@
+" Vim test harness for nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-09-21
+" Last Change:  2025-11-03
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/test
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         test_nftables_hybrid.vim
+" Directory:    test/
+" Included by:  n/a (test harness)
+" Syntime:      n/a
+"
+" Description:
+"   Vim test harness: test nftables hybrid.
+"
+" Warnings:
+"   - This file is a test harness; do not load it as production syntax.
+"
+" Vim Developer Notes:
+"   - Run with `vim -u NONE -S <this file>`.
+"
+
 " Hybrid harness: open the real .nft test file and attach nftables syntax
 " Run with: vim -u NONE -S test_nftables_hybrid.vim
 

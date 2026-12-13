@@ -1,6 +1,41 @@
-" File: stmt_policy.vim
-" Directory: custom/nftables/table/chain/
+" Vim syntax file for stmt_policy in nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-10-01
+" Last Change:  2026-11-01
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/syntax/nftables/table/chain
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         stmt_policy.vim
+" Directory:    syntax/nftables/table/chain/
+" Included by:  syntax/nftables/table/chain/stmt.vim
+" Syntime:      n/a
 "
+" Description:
+"   Vim syntax rules for the nftables statement policy semantic element.
+"
+" Warnings:
+"   - Do not use 'containedin=', computationally expensive.
+"   - Do not add inline comments using a double-quote, it alters patterns.
+"   - Do not use 'keepend' except in the most innermost region blocks.
+"   - 'to', 'set', 'name' keywords ALL GOES thru `stmt_expr`
+"   - map_stmt_expr is semantic, not the TOKEN/keyword 'map'
+"
+" Vim Developer Notes:
+"   - always add '\v' to any OR-combo list in `syntax match`
+"   - place 'contained' keywords at EOL
+"   - strongly discourage use '?' in `match` statements, make multiple match statements
+"   - 'contains=' ordering MATTERS in `cluster` statements
+"   - inner-'region' benefits from 'keepend', not outer-regions.
+"   - ordering: between 'contains=' and 'nextgroup=', first one wins
+"   - ordering: within 'contains=' and 'nextgroup=', last one wins
+"   - no trailing commas allowed in 'contains=' / 'nextgroup=' lists
+"   - consider relocating inner_inet_expr to after th_hdr_expr
+"   - pair the 'highlight link'/'syntax match' together, in that order for minimal CPU burn and maximum maintainability
+"
+
 let s:stmt_policy_list_filepaths_semantic_early = []
 let s:stmt_policy_list_filepaths_semantic_later = []
 

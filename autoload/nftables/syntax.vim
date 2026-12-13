@@ -1,3 +1,28 @@
+" Vim autoload helpers for nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-09-24
+" Last Change:  2026-05-08
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/autoload/nftables
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         syntax.vim
+" Directory:    autoload/nftables/
+" Included by:  n/a (Vim autoload)
+" Syntime:      n/a
+"
+" Description:
+"   Shared syntax loader, stack, and logging helpers for the nftables syntax tree.
+"
+" Warnings:
+"   - Use `abort` in public functions and keep them side-effect free.
+"
+" Vim Developer Notes:
+"   - Prefix public functions with `nftables#syntax#`.
+"
+
 " ~/.vim/autoload/nftables/syntax.vim
 if !exists('g:nft_stack_filepath_scripts')
   let g:nft_stack_filepath_scripts = []
