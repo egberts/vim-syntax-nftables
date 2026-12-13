@@ -124,6 +124,9 @@ File your complaints at https://github.com/egberts/vim-nftables/issues
 ==============================================================================
 7. ChangeLog   		                *nftables-changelog*
 
+The most recent tagged release is v1.1.0 (2025-09-08).  See the "ChangeLog"
+file in the project root for the complete, commit-based history.
+
 ==============================================================================
 8. Credits                          *nftables-credits*
 
