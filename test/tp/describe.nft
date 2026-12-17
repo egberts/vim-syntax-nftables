@@ -1,0 +1,72 @@
+#!/usr/sbin/nft -f
+# File: describe.nft
+# Description: A test NFT file to exercise 'describe' Vim syntax highlightings.
+#
+# base_cmd 'describe' describe_cmd
+#
+################################################################################
+# true positive test: properly hightlighted correctly; has good content; perfect
+################################################################################
+
+describe ah hdrlength
+describe ah nexthdr
+describe ah reserved
+describe ah sequence
+describe ah spi
+describe arp htype
+describe arp hlen
+describe arp daddr ether
+describe arp daddr ip
+describe cgroup
+describe comp cpi
+describe comp flags
+describe comp nexthdr
+describe cpu
+describe ct avgpkt
+describe ct bytes
+describe ct daddr
+describe ct direction
+describe ct event
+describe ct expiration
+describe ct helper
+describe ct id
+describe ct l3proto
+describe ct label
+describe ct mark
+describe ct original avgpkt
+describe ct original bytes
+describe ct original daddr
+describe ct original ip daddr
+describe ct original ip saddr
+describe ct original ip6 daddr
+describe ct original ip6 saddr
+describe ct original l3proto
+describe ct original packets
+describe ct original proto-dst
+describe ct original proto-src
+describe ct original protocol
+describe ct original saddr
+describe ct original zone
+describe ct packets
+describe ct proto-dst
+describe ct proto-src
+describe ct protocol
+describe ct reply avgpkt
+describe ct reply bytes
+describe ct reply daddr
+describe ct reply ip daddr
+describe ct reply ip saddr
+describe ct reply ip6 daddr
+describe ct reply ip6 saddr
+describe ct reply l3proto
+describe ct reply packets
+describe ct reply proto-dst
+describe ct reply proto-src
+describe ct reply protocol
+describe ct reply saddr
+describe ct reply zone
+describe ct saddr
+describe ct secmark
+describe ct state
+describe ct status
+describe ct zone
