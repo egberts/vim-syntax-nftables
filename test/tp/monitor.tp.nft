@@ -10,7 +10,7 @@ table ip6 MyIptable  ### sanity test
 monitor   ### sanity test
 
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # monitor <monitor_event> 

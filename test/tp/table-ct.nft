@@ -1,0 +1,40 @@
+
+table inet filter {
+    ct expectation xxx {
+		dport 15
+		size 15
+		timeout 15
+		l3proto ip
+		l3proto ip6
+		l3proto ip6
+		l3proto inet ;
+		protocol ;
+		protocol 
+		protocol
+		protocol i 
+		protocol i;
+		protocol tcp
+		protocol udp;
+	}
+-   ct helper sip-5060u {
+-   -   type "sip" protocol udp ;
+-   -   l3proto ip ;
+		define a = 1 ;
+		redefine a = 1 ;
+		undefine a; ;
+		include "a" ;
+		error ;
+-   }
+    ct timeout sip-5060t {
+        policy = {established:120, unack: 1, }
+        policy = { established:120 }
+        policy = { established: 120 }
+        policy = { established :120 }
+        policy = { established : 120 }
+    }
+
+-   chain input {
+-   -   ct helper set ip protocol . th dport map { udp . 1-20000 : "si60u", tcp . 10000-20000 : "sip-5060t" }
+-   }
+}
+~      

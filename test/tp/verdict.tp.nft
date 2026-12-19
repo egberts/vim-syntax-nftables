@@ -19,17 +19,17 @@ tableid chainid goto $MY_ACTION
 tableid chainid return 
 
 # verdict_map_stmt
-rule table_id chain_id vmap { }
-rule table_id chain_id vmap { } ;
-add rule table_id chain_id vmap  
-add rule table_id chain_id vmap; 
+# rule table_id chain_id vmap { }  # TODO: lsp-nftables complained, WHY?
+# rule table_id chain_id vmap { } ;  # TODO: ditto
+#add rule table_id chain_id vmap
+#add rule table_id chain_id vmap;
 
-add rule table_id chain_id vmap { }
-add rule table_id chain_id vmap { };
-add rule table_id chain_id vmap { }
-add rule table_id chain_id vmap { } ; 
-add rule table_id chain_id vmap @ABC
-add rule table_id chain_id vmap @ABC  ;
+#add rule table_id chain_id vmap { }
+#add rule table_id chain_id vmap { };
+#add rule table_id chain_id vmap { }
+#add rule table_id chain_id vmap { } ;
+#add rule table_id chain_id vmap @ABC
+#add rule table_id chain_id vmap @ABC  ;
 
 
 

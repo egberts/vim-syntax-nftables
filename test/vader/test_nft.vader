@@ -1,0 +1,10 @@
+
+
+exec 'edit test/fixtures/example.nft'
+
+Given 'filetype is detected as nft'
+  AssertEqual &filetype, 'nft'
+
+Given 'syntax highlighting is enabled'
+  AssertTrue exists('b:current_syntax')
+

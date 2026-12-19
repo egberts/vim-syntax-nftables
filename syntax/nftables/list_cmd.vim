@@ -189,7 +189,7 @@ syn cluster nft_c_list_cmd_set_spec_end
 
 " 'list' ('counter'|'quota'|'limit'|'secmark'|'synproxy') obj_spec
 hi link   nft_list_cmd_keywords_counter_et_al_obj_spec nftHL_Statement
-syn match nft_list_cmd_keywords_counter_et_al_obj_spec "\v(counter|quota|limit|secmark|synproxy)\ze " skipwhite contained
+syn match nft_list_cmd_keywords_counter_et_al_obj_spec "\v(counter|quota|limit|secmark|synproxy)\ze(\s|$)" skipwhite contained
 \ nextgroup=
 \    @nft_c_list_cmd_set_spec_end,
 \    nft_UnexpectedSemicolon,
@@ -581,6 +581,7 @@ syn match nft_base_cmd_keyword_list "list" skipwhite contained
 \    nft_base_cmd_list_set_map_meter_end,
 \    nft_base_cmd_list_keyword_flowtables,
 \    nft_base_cmd_list_keyword_flowtable,
+\    nft_list_cmd_keywords_counter_et_al_obj_spec,
 \    nft_base_cmd_list_keyword_counter,
 \    nft_base_cmd_list_keyword_flow,
 \    nft_base_cmd_list_keyword_ct,
@@ -588,7 +589,6 @@ syn match nft_base_cmd_keyword_list "list" skipwhite contained
 \    nft_UnexpectedSemicolon,
 \    nft_UnexpectedEOS,
 \    nft_Error
-" removed nft_list_cmd_keywords_counter_et_al_obj_spec; not supported
 "***************** END list_cmd *************************
 
   for s:this_semantic_file in s:list_cmd_list_filepaths_semantic_later

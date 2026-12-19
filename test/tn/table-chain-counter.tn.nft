@@ -1,0 +1,10 @@
+################################################################################
+# true negative test (properly hightlighted wrongly to show an error;
+# so far, so good.
+################################################################################
+
+table inet x {
+    chain y {
+        counter name ip  saddr bytes 1.2.3.4 1024
+    }
+}
