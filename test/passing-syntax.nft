@@ -17,7 +17,7 @@
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_table/nft_add_table_chain_block policy_spec
 #
 ################################################################################
-# true positive test (properly hightlighted correctly; has good content; perfect
+# true positive test (properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add table T;
@@ -788,7 +788,7 @@ table ip6 firewall {
 #   nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_counter
 #
 ################################################################################
-# true positive test (properly hightlighted correctly; has good content; perfect)
+# true positive test (properly highlighted correctly; has good content; perfect)
 ################################################################################
 
 # base_cmd add_cmd 'counter'
@@ -882,7 +882,7 @@ table inet x {  # from nftables manpage
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_flowtable
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect.
+# true positive test: properly highlighted correctly; has good content; perfect.
 ################################################################################
 
 
@@ -961,7 +961,7 @@ define DEV_INTERNET   =   eth1
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_map
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 add map ip nat M {
         type ipv4_addr : verdict
@@ -1009,7 +1009,7 @@ map ip nat M { type ipv4_addr : verdict; flags constant; };
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_set
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # base_cmd add_cmd 'set'
@@ -1090,7 +1090,7 @@ add set nat S_FULL {
 #   nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_table/nft_add_table_chain_block policy_spec
 #
 ################################################################################
-# true positive test (properly hightlighted correctly; has good content; perfect
+# true positive test (properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add table filter
@@ -1280,7 +1280,7 @@ element filter blackhole { 192.168.0.1, 192.168.0.10 }
 #
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # Note that only jump and goto actions to regular chains are allowed. 
@@ -1319,7 +1319,7 @@ table T {
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_set
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 include ";";
@@ -1369,7 +1369,7 @@ include "Filespec???<>|\~`!@#$%^&*()\=+{}] /;:,._0123abcXYZ"  ;   # inline comme
 # nft_line/nft_common_block
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 ;
@@ -1589,7 +1589,7 @@ table inet myInetTable { flags dormant; }
 # audit    log_stmt        Similar to log
 # synproxy stateful_stmt   TCP SYN proxy setup
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 
@@ -1830,7 +1830,7 @@ table T {
 # nft_line/nft_base_cmd/nft_base_cmd_create
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # TODO : Finish nft_base_cmd_create_cmd_table_keyword
@@ -2384,7 +2384,7 @@ create synproxy netdev myTable synproxy_obj mss 1593 wscale 1
 #       'rule' or alone by itself on a line.
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # Lexical: [ [ 'add' ] 'rule' ] ct_stmt
@@ -2849,7 +2849,7 @@ table inet filter {  # nftables manpage
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_set
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add rule table_id chain_id dccp sport;
@@ -2867,7 +2867,7 @@ add rule table_id chain_id dccp option 15;
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_set
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 
@@ -3083,7 +3083,7 @@ delete synproxy T synproxy_name
 # nft_line/nft_base_cmd/nft_base_cmd_describe
 #
 ################################################################################
-# true positive test: properly hightlighted; has good content; perfect
+# true positive test: properly highlighted; has good content; perfect
 ################################################################################
 
 # base_cmd 'describe'
@@ -3230,7 +3230,7 @@ describe ipsec out reqid
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_set
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # destroy table <table_spec>
@@ -3475,7 +3475,7 @@ destroy synproxy T synproxy_name ;
 # base_cmd reset_cmd 'element'
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # base_cmd add_cmd 'set'
@@ -3550,7 +3550,7 @@ reset element T S $MY_ELEMENT
 #
 
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 export ruleset xml
@@ -3566,7 +3566,7 @@ export ruleset vm json
 #
 
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 flush table MyTable
@@ -3631,7 +3631,7 @@ flush set arp table_id set_id
 # base_cmd 'get' 'element' set_spec set_block_expr
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 get element table_id set_id
@@ -3687,7 +3687,7 @@ get element T S { comment single-word }
 # Bison: identifier/'ip|ip6|inet|netdev|bridge|arp'/family_spec_explicit/family_spec/table_spec/chain_spec/rule_position/'rule'/add_cmd/base_cmd/line
 #
 ################################################################################
-# true positive test (properly hightlighted correctly; has good content; perfect)
+# true positive test (properly highlighted correctly; has good content; perfect)
 ################################################################################
 
 # Bison: identifier/table_spec/chain_spec/rule_position/add_cmd/base_cmd/line
@@ -3724,7 +3724,7 @@ table myTableID {
 #
 
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 import ruleset xml
@@ -3739,7 +3739,7 @@ import ruleset json
 # base_cmd add_cmd 'insert'
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # base_cmd 'insert'
@@ -3794,7 +3794,7 @@ insert rule arp T C index 123
 #
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 
@@ -4075,7 +4075,7 @@ list limits table arp table_id
 #
 
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # line
@@ -4108,7 +4108,7 @@ undefine A
 
 
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # 'table'->'list'->list_cmd->base_cmd
@@ -4507,7 +4507,7 @@ list hooks arp device arp5
 # Pathway: describe_cmd/primary_expr/meta_expr
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # 'describe primary_expr meta_stmt - flags only (support expression only in meta_expr)
@@ -4653,7 +4653,7 @@ describe meta hour;
 #    Some meta keys like secmark, nftrace, random are statement-only, not expressions.
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # meta_stmt
@@ -4896,7 +4896,7 @@ rule T C meta secmark set 42;
 
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # top-level meta
@@ -5382,7 +5382,7 @@ rule T C meta skgid & 0xFF == 0x1 accept;
 #
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add rule ip filter input tcp flags syn tcp dport ssh meter flood size 128000 { ip saddr timeout 10s limit rate over 10/second} add @blackhole { ip saddr timeout 1m } drop
@@ -5404,7 +5404,7 @@ table ip6 MyIptable  ### sanity test
 monitor   ### sanity test
 
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # monitor <monitor_event> 
@@ -5460,7 +5460,7 @@ monitor destroy trace
 # nftables patyhway:    nat_stmt->stmt
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 tableid chainid dnat
@@ -5587,7 +5587,7 @@ table tableID {
 #
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add rule myTable myChain queue
@@ -5606,7 +5606,7 @@ add rule myTable myChain queue num 4-5 bypass
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_quota
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # quota statements
@@ -5734,7 +5734,7 @@ table T { quota Q { until 15 bytes used 15 bytes } }
 # nft_line/nft_base_cmd/nft_base_cmd_rename
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # 'rename chain' <chain_spec>
@@ -5755,7 +5755,7 @@ rename chain arp myTable myChain identifier
 # nft_line/nft_base_cmd/nft_base_cmd_replace
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # base_cmd 'replace'
@@ -6075,7 +6075,7 @@ replace rule ip table_id chain_id sctp chunk asconf length
 # nft_line/nft_base_cmd/nft_base_cmd_reset
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 
@@ -6251,7 +6251,7 @@ reset map arp table_id set_id handle 123
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_rt
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add rule T C rt classid 
@@ -6349,7 +6349,7 @@ add rule T C rt ip6 classid
 #    Some meta keys like secmark, nftrace, random are statement-only, not expressions.
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # meta_stmt
@@ -6493,7 +6493,7 @@ rule T C meta secmark set 42;
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_c_add_cmd_rule
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 identifier_table chain_identifier rtclassid 15;
@@ -6878,7 +6878,7 @@ add set inet TEST ipset_table {
         elements = { 192.168.1.0/24, 10.0.0.1 }
 }
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add rule inet TEST chainy ipsec in reqid 10 accept;
@@ -6943,7 +6943,7 @@ table inet TEST {
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_rule
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # base_cmd add_cmd 'add' 'rule'
@@ -7225,7 +7225,7 @@ table_id chain_id sctp chunk asconf length
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_keyword_secmark
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 add secmark T SM { }
 add secmark T SM { }
@@ -7343,7 +7343,7 @@ add rule ip6 table_id myChain position 1 ct secmark zone set ip6 table_id myCTHc
 #
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # 'add' 'rule' stmt
@@ -7404,7 +7404,7 @@ add rule T C ip protocol ip protocol hdr  asdf
 # nft_line/nft_base_cmd/nft_add_cmd/'synproxy'
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 #   add synproxy obj_spec synproxy_obj synproxy_config close_scope_synproxy (without the 'add' keyword)
 #   Bison: ADD SYNPROXY obj_spec synproxy_obj synproxy_config { common_block } close_scope_synproxy
@@ -7554,7 +7554,7 @@ list synproxy netdev myTable mySynProxy
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_table/nft_add_table_chain_block policy_spec
 #
 ################################################################################
-# true positive test (properly hightlighted correctly; has good content; perfect
+# true positive test (properly highlighted correctly; has good content; perfect
 ################################################################################
 
 table A
@@ -8453,7 +8453,7 @@ table ip6 firewall {
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_base_cmd_add_set
 #
 ################################################################################
-# true positive test: properly hightlighted; has good content; perfect.
+# true positive test: properly highlighted; has good content; perfect.
 ################################################################################
 
 table T { chain C { type filter hook output priority 0; policy drop } };
@@ -8539,7 +8539,7 @@ table T {
 #
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # verdict_expr

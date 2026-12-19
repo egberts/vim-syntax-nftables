@@ -4,7 +4,7 @@
 #
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add rule ip filter input tcp flags syn tcp dport ssh meter flood size 128000 { ip saddr timeout 10s limit rate over 10/second} add @blackhole { ip saddr timeout 1m } drop
@@ -17,7 +17,7 @@ list meter netdev table_name identifier
 
 
 ################################################################################
-# true negative test: properly hightlighted wrongly to show an error;
+# true negative test: properly highlighted wrongly to show an error;
 # so far, so good.
 ################################################################################
 

@@ -44,7 +44,7 @@ add set inet TEST ipset_table {
         elements = { 192.168.1.0/24, 10.0.0.1 }
 }
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add rule inet TEST chainy ipsec in reqid 10 accept;
@@ -102,7 +102,7 @@ table inet TEST {
 
 
 ################################################################################
-# true negative test: properly hightlighted wrongly to show an error;
+# true negative test: properly highlighted wrongly to show an error;
 # so far, so good)
 ################################################################################
 

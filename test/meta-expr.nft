@@ -92,7 +92,7 @@
 # Pathway: describe_cmd/primary_expr/meta_expr
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 table T {
@@ -717,7 +717,7 @@ rule T C ip meta skgid & 0xFF == 0x1 accept;
 
 
 ################################################################################
-# true negative test: properly hightlighted wrongly to show an error;
+# true negative test: properly highlighted wrongly to show an error;
 # so far, so good)
 ################################################################################
 

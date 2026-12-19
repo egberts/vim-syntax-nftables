@@ -9,7 +9,7 @@
 # If it's followed by a field name and then a comparison (==, <, etc.),
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # 'describe primary_expr meta_stmt - flags only (support expression only in meta_expr)
@@ -55,7 +55,7 @@ table ip nat {
 
 
 ################################################################################
-# true negative test: properly hightlighted wrongly to show an error;
+# true negative test: properly highlighted wrongly to show an error;
 # so far, so good)
 ################################################################################
 

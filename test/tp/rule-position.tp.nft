@@ -9,7 +9,7 @@
 # nft_line/nft_base_cmd/nft_base_cmd_add/nft_c_add_cmd_rule
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 identifier_table chain_identifier rtclassid 15;

@@ -4,7 +4,7 @@
 #
 
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 # line
@@ -29,7 +29,7 @@ undefine A
 
 
 ################################################################################
-# true negative test: properly hightlighted wrongly to show an error; 
+# true negative test: properly highlighted wrongly to show an error;
 # so far, so good.
 ################################################################################
 

@@ -43,7 +43,7 @@ add set inet TEST nameset_ipset {
         elements = { 192.168.1.0/24, 10.0.0.1 }
 }
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 add rule inet TEST chainy ipsec in @nameset 

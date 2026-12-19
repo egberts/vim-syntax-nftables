@@ -6,7 +6,7 @@
 # nftables patyhway:    nat_stmt->stmt
 #
 ################################################################################
-# true positive test: properly hightlighted correctly; has good content; perfect
+# true positive test: properly highlighted correctly; has good content; perfect
 ################################################################################
 
 tableid chainid dnat ;
