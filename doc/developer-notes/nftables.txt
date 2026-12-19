@@ -40,7 +40,7 @@ WARNING: Using nftables syntax is very powerful, and may lead to unexpected side
 effects.  
 
 ==============================================================================
-2. Usages      						*nftables-intro*
+2. Usages      						*nftables-usage*
 
 In your `~/.vimrc`, insert the following:
 
@@ -123,6 +123,9 @@ File your complaints at https://github.com/egberts/vim-nftables/issues
 
 ==============================================================================
 7. ChangeLog   		                *nftables-changelog*
+
+The most recent tagged release is v1.1.0 (2025-09-08).  See the "ChangeLog"
+file in the project root for the complete, commit-based history.
 
 ==============================================================================
 8. Credits                          *nftables-credits*

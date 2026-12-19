@@ -1,12 +1,45 @@
-" File: stmt_icmpv6.vim
-" Directory: custom/nftables/
-" The actual start of 'stmt' statements for starting 'icmpv6' token/keyword
+" Vim syntax file for stmt_icmpv6 in nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-10-18
+" Last Change:  2025-11-11
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/syntax/nftables/table/chain/stmt
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         stmt_icmpv6.vim
+" Directory:    syntax/nftables/table/chain/stmt/
+" Included by:  syntax/nftables/table/chain/stmt.vim
+" Syntime:      n/a
 "
+" Description:
+"   Vim syntax rules for the nftables statement icmpv6 semantic element.
+"
+" Warnings:
+"   - Do not use 'containedin=', computationally expensive.
+"   - Do not add inline comments using a double-quote, it alters patterns.
+"   - Do not use 'keepend' except in the most innermost region blocks.
+"   - 'to', 'set', 'name' keywords ALL GOES thru `stmt_expr`
+"   - map_stmt_expr is semantic, not the TOKEN/keyword 'map'
+"
+" Vim Developer Notes:
+"   - always add '\v' to any OR-combo list in `syntax match`
+"   - place 'contained' keywords at EOL
+"   - strongly discourage use '?' in `match` statements, make multiple match statements
+"   - 'contains=' ordering MATTERS in `cluster` statements
+"   - inner-'region' benefits from 'keepend', not outer-regions.
+"   - ordering: between 'contains=' and 'nextgroup=', first one wins
+"   - ordering: within 'contains=' and 'nextgroup=', last one wins
+"   - no trailing commas allowed in 'contains=' / 'nextgroup=' lists
+"   - consider relocating inner_inet_expr to after th_hdr_expr
+"   - pair the 'highlight link'/'syntax match' together, in that order for minimal CPU burn and maximum maintainability
+"
+" Additional Notes:
+" The actual start of 'stmt' statements for starting 'icmpv6' token/keyword
 "  The 'icmpv6' keyword is the focus here within this file
 "  (and not the 'payload_expr' semantic action that it appears to emulate).
-"
 " Some overlays for 'icmpv6' keywords as the token opener of statements are:
-"
 "    - keyword_expr (simplest 'icmpv6')
 "    - payload_stmt is a write and has a 'set' keyword
 "    - primary_expr (includes payload_expr) is a read-only  ('icmpv6 protocol icmpv6')
@@ -14,10 +47,9 @@
 "    - concat_stmt_expr is this 'glueless' run-on of 'primary_stmt_expr' together.
 "    - payload_stmt_expr is may be surrounded by parenthesis during 'glueless'
 "          concat_stmt_expr chaining, e.g., 'icmpv6 protocol icmpv6 (icmpv6 type echo-request)'
-"
 " For expression, see 'icmpv6_expr.vim'
-"
 "  By staying true to LL(1) (or keyword-centric, we avoid clashes by semantic actions)
+"
 
 let s:stmt_icmpv6_list_filepaths_semantic_early = []
 let s:stmt_icmpv6_list_filepaths_semantic_later = []

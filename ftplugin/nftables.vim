@@ -1,3 +1,28 @@
+" Vim filetype plugin for nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-07-25
+" Last Change:  2025-10-24
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/ftplugin
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         nftables.vim
+" Directory:    ftplugin/
+" Included by:  n/a (Vim runtime)
+" Syntime:      n/a
+"
+" Description:
+"   Buffer-local options and mappings for the nftables filetype.
+"
+" Warnings:
+"   - Do not enable syntax or set `syntax` options here.
+"
+" Vim Developer Notes:
+"   - Respect `b:did_ftplugin` and `b:undo_ftplugin`.
+"
+
 " ~/.vim/ftplugin/nftables.vim
 "echom '[~/.vim/ftplugin/nftables][OK] Begin'
 if exists('b:did_ftplugin')

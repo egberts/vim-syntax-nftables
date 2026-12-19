@@ -1,0 +1,838 @@
+ChangeLog for vim-syntax-nftables
+=================================
+
+Substantive changes reconstructed from the repository history, newest first.
+Each entry shows the author date and abbreviated commit hash.  Merge commits,
+duplicate commits, and pure housekeeping are omitted.
+
+Unreleased
+==========
+
+2026-12-13  a33c7b9
+	* Update all Vim prologue header with accurate info
+
+2026-12-13  530aa97
+	* Remove 'echom' so that edit session is interrupt-free
+
+2026-12-11  1445032
+	* Added 'tunnel', 'tunnel_block'
+
+2026-11-01  6f20c9e
+	* Many updates - add missing 'drop' to verdict_expr - withhold declarative 'ip' keyword from the expression; instead, use the statement 'ip'.
+
+2026-11-01  92ad1d8
+	* Many updates
+	  - Colorized Verdicts
+	  - add set to 'arp operation'
+	  - switch the family_spec to AFTER variable names in declarative chain names (\    nft_add_cmd_keyword_table_table_block_chain_chain_policy_spec_policy_expr_chain_policy_keyword_drop)
+	  - after single-quoted include file, common block statetment separator firstly.
+	  - green for 'accept' verdict
+	  - red fg for 'drop' verdict
+	  - red fg for 'goto' verdict
+	  - white fg for 'return', 'continue', 'jump'
+	  - after payload expression ICMP header, add @nft_c_primary_stmt_expr lastly.
+	  - added 'dup' and 'fwd' expression keyword for map statements.
+	  - add declarative 'counter' keyword for table blocks
+	  - prevent accidental reuse of declarative 'ip' for expression using tighter regex(nft_stmt_declarative_keyword_ip)
+
+2026-06-04  7bb468f
+	* Prioritize digits in ICMP6 type so that its syntax works.
+
+2026-06-04  d177f0b
+	* Added 'helper/expectation/timeout' into 'ct' statement inside a table block
+
+2026-06-03  b1e4bbb
+	* nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert added to ICMP6
+
+2026-06-03  87bc865
+	* It is far, far easier to syntax highlight with device names using double-quote
+
+2026-06-03  5420e1c
+	* Better current_syntax handling
+	  Since this is a MULTIPLE vim script file, more careful handling of nesting vim calls is better served by using the 'clearing of module sentinels.'
+
+2026-06-03  15d2962
+	* Slight more adjustment for Vim v10 rollout.
+	  For 'autocmd', use 'setfiletype' instead of 'setlocal filetype='
+
+2026-06-03  c112d10
+	* Cloned add/add_element_cmd.vim into add/add_elements_cmd.vim
+	  it was really designed for 'elements' (plural) but file name was 'element' (singular form).
+	  So, by cloning it and then modifying the 'element' file for a singular 'element'
+
+2026-06-03  3d19fef
+	* Add network-based protocol to 'meta protocol'
+
+2026-05-13  7c32c40
+	* Remove old scripts/ subdirectory.
+	  We use the syntax/nftables instead of scripts/ subdirecetory.
+	  Vim convention.
+
+2026-05-08  16751d6
+	* Issue #5; comply with Vim 10 getting stricter
+
+2026-05-08  100805c
+	* Resolving Issue #3 where DESTDIR is not defined
+
+2025-11-12  2cfcfae
+	* Hide yet another errant debug `echom` message in ftdetect/nftables.vim
+
+2025-11-11  4d3893a
+	* Adjust Makefile for the custom->syntax mass-moving of syntax files.
+
+2025-11-11  fd779c4
+	* Moved all 'highlight link' and 'syntax match', et. al. files
+	  Dropped `~/.vim/custom` as too unconventional.
+	  Adopted `~/.vim/syntax/nftables` for our needs
+
+2025-11-09  eb8f4dd
+	* Support override by CLI options.
+	  Now supports `vim --cmd 'colorscheme XXXX' nftables.conf`
+
+2025-11-03  475f6e5
+	* make passing options like debug, color, and background as easy as possible.
+
+2025-11-03  c573715
+	* Updated 'tcp' and 'udp'_hdr_expr, as well as tests and doc updates.
+	  Moved to 'test' directory (from 'tests'); move lots of '/doc' files into '/doc/developer-notes'; added 'after' directory.
+
+2025-11-02  f3fa652
+	* Updated parent Makefile
+
+2025-11-02  895c7ab
+	* Added to Makefiles, 'install' and 'uninstall' with DISTDIR= support
+
+2025-11-02  ef4440f
+	* Finalized 'udp_hdr_expr', this is as thorough as I can get. That leaves lesser protocols like 'dccp' and 'sctp' along with vxlan left.
+
+2025-11-02  7fb087a
+	* Finalized 'tcp_hdr_expr', this is as thorough as I can get.
+
+2025-11-01  8ab92de
+	* Introduced 'tcp'; added enums for services used in 'sport'/'dport'; range-check, added 'doff', range-check.
+
+2025-10-31  df5aa88
+	* tighten up 'limit' keyword around 'add', 'create', and its various blocks: table_block, chain_block, set_block, map_block.
+
+2025-10-28  d5541e9
+	* Enhanced 'set_block' 'type sctp chunk' Checkpoint 2
+
+2025-10-25  397682f
+	* 'set_block' 'type <keyword>' Checkpoint 1: refine and condense 'set type' (to like 44 of those, added 6, took away a few).
+
+2025-10-25  dc8b2eb
+	* 'icmp_hdr_expr' Checkpoint 4: refine and condense 'set type' (to like 53 of those).
+
+2025-10-25  8f8a9fa
+	* 'icmp_hdr_expr' Checkpoint 3: range checking 'icmp type', 'icmp code'; added 'set type' (like 175 of those.
+
+2025-10-24  ee702a6
+	* 'icmp_hdr_expr' start; range-checking and all. Checkpoint 2
+	  had to write a python routine to permutate the keywords/operators combo and ran it thru the 'nft -c' syntax checker.
+	  'icmp type' prototyped and working.  got other `icmp_hdr_field` to go.
+
+2025-10-24  e536554
+	* 'icmp_hdr_expr' start; range-checking and all. Checkpoint 1
+	  ChatGPT/Grok/Gemini were absolutely zero help there.  Basically had to write a python routine to permutate the keywords/operators combo and ran it thru the 'nft -c' syntax checker.
+
+2025-10-24  5416c01
+	* 'ip_hdr_expr' 100% completed; range-checking and all.
+	  ChatGPT/Grok/Gemini were absolutely zero help there.  Basically had to write a python routine to permutate the keywords/operators combo and ran it thru the 'nft -c' syntax checker.
+
+2025-10-24  210731c
+	* Checkpoint 3 for complex relational_expr and relational_op
+	  Focus is on range checking for all of 'ip_hdr_expr' (except saddr/daddr).
+
+2025-10-23  0c097ef
+	* Checkpoint 2 for complex relational_expr and relational_op
+	  Focus is on 'ip_hdr_expr'
+
+2025-10-20  425860b
+	* Checkpoint 1 for complex relational_expr and relational_op
+
+2025-10-18  eff35ee
+	* completed icmpv6 payload_expr
+
+2025-10-17  8f46953
+	* Start tying multiple nft_c_stmt together; enforce family_spec with family_spec-specific family.; mistyped icmp as ip.; added relational_expr to 'ip daddr'/'ip saddr'; some highlight adjustments; some range-checking added
+
+2025-10-17  fb7ab54
+	* Join some meta expressions and meta statements together; implement range checking (incomplete)
+
+2025-10-16  dc95868
+	* Split 'meta' into 4s:
+	  1. meta_stmt, w/o 'meta'
+	  2. meta_stmt, w/ 'meta'
+	  3. meta_expr, w/o 'meta'
+	  4. meta_stmt, w/ 'meta'
+
+2025-10-13  52f53e3
+	* Correct highlighting for 'limit' statement and its keywords
+
+2025-10-13  617f6c8
+	* Added 'limit_stmt'
+
+2025-10-13  9e938bf
+	* Add IP6 statements; minor extension of operators, expressions to various semantic points.
+
+2025-10-12  f1f3145
+	* Add operators to route tables
+
+2025-10-10  4ec9f25
+	* tidy up the EOL/EOS; remove 'flush meter'
+
+2025-10-10  24754f1
+	* Counter 'packets'/'bytes' added; added 'map' keyword support. Errant instring mismatch of 'th', 'mark'.
+	  Some upgrade of highlight from nftHL_Keyword to nftHL_Substatement; Make nftHL_Substatement highlight more in between nftHL_Statement and nftHL_Keyword.
+
+2025-10-10  8c25529
+	* Removed extraneous 'last' keyword from test files, leaving some behind for use with set_block/map_block UTs.
+
+2025-10-10  e420026
+	* Removed extraneous 'last' keyword from table/chain identifier.
+
+2025-10-10  3e0226e
+	* Fix 'add quota'/'create quota' now making curly braces block supportable; fix highlighting a bit
+
+2025-10-09  4a38f7d
+	* Added UNIX group name (quoted string) support to 'meta skuid'/'meta skgid'; made all units use new 'nftHL_Unit' highlight; 'quote_config' added; added 'verdict_expr' to 'protocol'; make 'socket' work; removed archiac 'ipv6-icmp' define.
+
+2025-10-09  750d9c6
+	* Replaced 'at' with '@'; introduced 'vmap' keyword (verdict_stmt/verdict_expr)
+
+2025-10-08  d24b76a
+	* Restricted 'secmark'/'secmarks' to just after the 'meta' and 'ct' keywords and only to within the 'chain_block' semantic.
+	  no support for 'add', 'delete', 'list', 'create', 'destroy' for either 'secmark' nor 'secmarks'.
+
+2025-10-07  b406219
+	* Added 'socket' keyword and 'socket_expr' semantic action/group name
+
+2025-10-07  d8f7bd5
+	* Added 'map_stmt_expr'
+
+2025-10-07  dee2162
+	* Transferred meta_expr syntax commands from 'meta_stmt.vim' to 'meta_expr.vim'
+	  Added 'hash_expr'
+
+2025-10-06  34cde27
+	* split 'meta_stmt' and 'meta_expr', update 'primary_stmt_expr' and 'primary_expr'
+
+2025-10-05  89749f7
+	* Clarify proper use of imperative '^rule', '^add rule', and implied rule using either family_spec_explicit or identifier as starting keyword/token for 'table_spec'
+
+2025-10-04  51604c9
+	* Properly handled 'ip' stmt vs. 'ip' expression.
+	  And all their keywords, down to the exact regexes of each value range.
+
+2025-10-04  1ce8c79
+	* Continue Part 6 of splitting up the large 'syntax/nftables.vim' into multiple 'custom/nftables/*.vim' files.
+	  Only broke the 'ip protocol' part of the statement.
+
+2025-10-01  b3d0a50
+	* Continue Part 5 of splitting up the large 'syntax/nftables.vim' into multiple 'custom/nftables/*.vim' files.
+
+2025-10-01  ff616c0
+	* Continue Part 4 of splitting up the large 'syntax/nftables.vim' into multiple 'custom/nftables/*.vim' files.
+
+2025-10-01  d3a3fb2
+	* Continue Part 3 of splitting up the large 'syntax/nftables.vim' into multiple 'custom/nftables/*.vim' files.
+
+2025-10-01  d052369
+	* Continue splitting up the large 'syntax/nftables.vim' into multiple 'custom/nftables/*.vim' files.
+
+2025-10-01  8dc6a68
+	* Start splitting up the large 'syntax/nftables.vim' into multiple 'custom/nftables/*.vim' files.
+
+2025-09-30  137620d
+	* separate declarative/imperative for 'add table'/'table'
+
+2025-09-30  871e54e
+	* added 'add_table_cmd.vim' to nftables.vim
+
+2025-09-30  0b10a6d
+	* Use dirname/filename.filetype in the stack, instead of dirname/filename (without filetype)
+	  Templated the non-terminals, re-apply consistently across files.
+
+2025-09-28  f46d507
+	* log level implemented, (forgot the 'OK' option).
+	  0 - None
+	  1 - debug (everything)
+	  2 - ok (+info+warn+error)
+	  3 - info (+warn+error)
+	  4 - warn (+error)
+	  5 - error only
+
+2025-09-28  eb3d2cf
+	* log level implemented.
+	  0 - None
+	  1 - debug (everything)
+	  2 - info (+warn+error)
+	  3 - warn (+error)
+	  4 - error only
+
+2025-09-28  97beea9
+	* Perfected the storage of last directory/filename part and its storage into a stack.
+
+2025-09-27  eb1d37d
+	* Restore the ENTIRE 13,000 lines and start using the new autoload/nftables/syntax.vim library.
+	  Also only early-loader added;  late-loader is a TODO
+
+2025-09-27  939a95d
+	* Working into a new autoload/nftables/syntax.vim
+	  and created a new `~/.vim/custom/nftables` to simply avoid the powerful re-reader of Vim engine as used by its `autoload` and `ftdetect`.
+	  Makes no sense to have guard rails in a deeply LL(1) nested syntax tree.
+
+2025-09-24  18607c1
+	* Slowly reintroduce 'NftSyntaxLoad' (now called nftables#syntax#load())
+	  Better error handling and messaging in event of Vimscript programming error
+
+2025-09-21  d2fee4e
+	* Introduce 2nd major nexus `map_stmt_expr`
+
+2025-09-21  1269449
+	* Keyword 'ct' (partial); primary_stmt payloads, et. al.
+	  - primary_stmt payloads (ip, ip6)
+	  - primary_expr payloads (ip, ip6)
+	  - limited 'map' (write-context, not map_block) support
+
+2025-09-19  f7205d0
+	* Clean up 'stmt_counter'
+	  Include the following support:
+	  - counter
+	  - counter name <stmt_expr> map
+	  - counter until ...
+	  - counter over ...
+	  - counter quota ...
+
+2025-09-19  79a8464
+	* Break apart `counter` keyword into `add_cmd`-related and `chain_block`-related.
+	  - 'to', 'set', 'name' keywords ALL GOES THRU the `stmt_expr`. Emphasis here.
+	  Most tricky part, expect to encounter 'map'/'vmap' after primary_expr/payload_expr, this means tracking 'to'/'name'/'set' (as a non-command/non-statement).
+
+2025-09-19  b3eb68d
+	* Added `verdict_stmt`, many minor adjustments.
+	  - relocated `nft_device_index*`, (larger pattern after small pattern)
+	  - add custom `constant_expr`
+	  - add setnames to `ip_hdr_expr`
+	  - add 'symbol_expr' to 'primary_expr'
+	  - remembered that `payload_expr` is a write-expression, removed `nextgroup=` from `nft_payload_expr_tcp_dport_num_or_range`
+	  - added `nft_payload_expr_primary_expr_symbol_expr` to `nft_payload_expr_tcp_keyword_dport`
+	  - add `nft_close_scope_ip_primary_expr_constant_expr_setname` to `nft_payload_expr_ip6_keyword_saddr`
+	  - reshuffled `set_stmt` (two different context: command and action TOKENs)
+	  - expand `nft_add_cmd_rule_rule_alloc_stmt_meta_stmt_meta_key_unqualified_keyword_oifname` and `nft_add_cmd_rule_rule_alloc_stmt_meta_stmt_meta_key_unqualified_keyword_iifname` `nextgroup=` to include `nft_verdict_stmt_verdict_map_stmt_keyword_vmap`,`nft_variable_identifier`
+	  - reshuffled `nft_add_cmd_rule_rule_alloc_stmt_meta_stmt_meta_key_unqualified_mark_operators_relational_2char` (smaller pattern before larger pattern)
+	  - solidfy 'packets' before 'bytes' in ALL `counter` statements and expressions.
+	  - add `auto-merge` to `set_block` flags and `map_block` flags.
+
+2025-09-17  aeaf6dc
+	* Added reject_stmt
+	  Adjusted syntax sync ('table' added)
+	  Added 'numgen_expr', not connected yet
+	  Added 'payload_expr' keywords to ip_hdr_expr
+	  Added 'ether_hdr_expr'
+
+2025-09-09  f1e3179
+	* support adding "+ NUM" and "- NUM" after priority defines in 'add chain T C { type filter hook input priority filter + 1; policy deny'
+
+2025-09-09  ecf5333
+	* Add an alternative install method; updated INSTALL.md
+
+2025-09-09  c0bd2f6
+	* Added 'ct zone set [key] map [value]'
+
+v1.1.0 (2025-09-08)
+===================
+
+2025-09-08  05821d7
+	* Completed in 'ct' primary expression
+
+2025-09-08  fa64c9f
+	* Completed in 'fib' primary expression
+	  Completed:
+	  'fib flags' (all bits)
+	  'fib scope'
+	  'fib mark'
+	  'fib type'
+	  'fib iif'
+	  'fib oif'
+
+2025-09-07  6b64e71
+	* Introduce 'fib' primary expression
+	  Completed:
+	  'fib oifname'
+	  'fib daddr'
+	  'fib flags'
+	  'fib saddr'
+
+2025-09-07  cd40d52
+	* Introduce and completed 'udp' payload expression; support the multiples of 'udp' expressions on same line (including reusing keywords)
+
+2025-09-07  d6f78da
+	* support the multiples of 'tcp' expressions on same line (including reusing keywords)
+
+2025-09-07  b8510cc
+	* support the multiples of 'icmpv6' expressions on same line (including reusing keywords)
+
+2025-09-07  55d70ad
+	* support the multiples of 'icmp' expressions on same line (including reusing keywords)
+
+2025-09-07  9e8fa45
+	* add inline set to 'icmpv6 type'
+
+2025-09-07  0028fd2
+	* Fix 'log' statement so that it can take its options (and its corresponding value) in any ordering.
+
+2025-09-07  ddc7b3d
+	* properly separated 'esp', 'ah', 'tcp', 'udp' from 'ip6 nexthdr' payload_expr.
+	  Finish all of 'ip6' payload expression.
+
+2025-09-07  73e9995
+	* properly separate 'ip6 nexthdr sctp' from 'sctp' payload_expr.
+
+2025-09-07  dc0701f
+	* properly separate 'ip6 nexthdr dccp' from 'dccp' payload_expr.
+
+2025-09-07  6013cde
+	* Add 'NUM' to 'ip6 nexthdr NUM'
+
+2025-09-07  56f0a28
+	* Add STRING to payload_base_spec (in payload_raw_expr) semantic action for things like '@s3,0,16 65535'
+
+2025-09-06  e6836f3
+	* Added 'payload_raw_expr'; massive redo on 'ip6 nexthdr icmpv6' and 'ip6 nexthdr dccp' (there was supposed to be two 'icmpv6', and that the second 'icmpv6' is actually a 'payload_expr' starter keyword (goes into chain_block_delimiters too)
+
+2025-09-05  de6de85
+	* completed 'ip6 nexthdr udp'
+	  partial 'ip6', partial 'ip6 nexthdr'
+
+2025-09-05  21eb034
+	* completed 'ip6 nexthdr tcp'
+	  partial 'ip6', partial 'ip6 nexthdr'
+
+2025-09-05  5451e1c
+	* completed 'ip6 nexthdr esp' & 'ip6 nexthdr ah'
+	  partial 'ip6', partial 'ip6 nexthdr'
+
+2025-09-05  f672299
+	* completed 'ip6 nexthdr sctp'
+	  partial 'ip6', partial 'ip6 nexthdr'
+
+2025-09-05  bfb63a6
+	* completed 'ip6 nexthdr dccp' but with named types added.
+	  partial 'ip6', partial 'ip6 nexthdr'
+
+2025-09-05  1665806
+	* completed 'ip6 nexthdr dccp'
+	  partial 'ip6', partial 'ip6 nexthdr'
+
+2025-09-05  cb72c91
+	* partial 'ip6', partial 'ip6 nexthdr'
+	  completed:
+	  'ip6 flowlabel'
+	  'ip6 hoplimit'
+	  'ip6 nexthdr hop-by-hop'
+	  'ip6 nexthdr fragment'
+	  'ip6 nexthdr routing'
+
+2025-09-05  5ad1baa
+	* Unit test for 'ipsec'/'meta ipsec'
+
+2025-09-05  c616a35
+	* fully 'ipsec'/'meta ipsec' implemented.
+	  ipsec in reqid 1
+	  ipsec in spi 1
+	  ipsec out reqid 1
+	  ipsec not in spi 0x1223
+	  ipsec not in reqid 1
+	  ipsec not out reqid 1
+	  ipsec ! in reqid 1
+	  ipsec ! in spi 0x1223
+	  ipsec ! out reqid 1
+	  meta ipsec exists
+	  meta ipsec ! exists
+	  meta ipsec not exists
+	  Unable to implement 'not meta ipsec exists' due to heavy rework revectorizing 'not' before a non-meta statement.
+	  Really add the '!' support for 'ipsec ! in ...'
+
+2025-09-04  09cce85
+	* Add @nft_c_stmt, clone from chain_block (will trim later). 'type' keyword is used often in stmt; need to ensure that chain_block chain_type is kept separate from protocol types. We use '(^|\{)\s*'
+
+2025-09-04  e36533e
+	* Allow new line after 'filter', 'input' in chain_block's `type filter hook input priority 1` statement.
+
+2025-08-26  a2c440f
+	* 'counter' expression added
+
+2025-08-26  94356ee
+	* Clarify which rule statements are allowed with which chain hook/type and table family.
+
+2025-08-25  a8229b0
+	* Added working 'keyword_expr-fwd.tp.nft' test case.
+
+2025-08-25  2375c47
+	* Fixed packet_type, protocol_types; added DESIGN.md, clarify 'meta-key-unqualified', a little fix for 'meter.tp.nft'
+
+2025-08-25  c46b07f
+	* 'meta pkttype' needs (broadcast|multicast|unicast|other|host) as shown in pkttype_type_tbl][] of nftables/src/meta.c
+
+2025-08-25  93993b4
+	* added 'set' keyword in meta_key_qualified; days of week are always first-letter capitalized (drop '\v\c' regex).
+
+2025-08-25  bd527d4
+	* Clean up 'list' unit test, moved to 'z-active' due to required stateful tracking by Linux kernel via libnftnl
+
+2025-08-24  be7471f
+	* Cleaned up true-positive 'line' unit test
+
+2025-08-24  068c4cd
+	* Cleaned up true-positive 'limit' unit test
+
+2025-08-24  3d6946c
+	* 'packets' is the valid noun keyword, not 'packet'. So it is always in plural form despite a 0 or 1 value.
+
+2025-08-24  67ecddc
+	* 'insert' keyword is stateful and requires kernel interaction thru libnftnl, despite `nft -c` syntax checking stage.
+
+2025-08-24  6e579fd
+	* Removed 'import' and 'export' top-level keywords.
+
+2025-08-24  bae9011
+	* Solidfy the 'identifier' unit test.
+	  TODO: add other blocks' identifier (not just top-level, table, and chain)
+
+2025-08-24  cf29366
+	* Remove unrelated 'table' from 'add-chain.fp.nft'.
+	  nft_Semicolon (remove whitespace from regex)
+	  After chain_block/table_block '}' delimiter, if is a new line, fine; if there is continuation statetment, demand a 'semicolon'!
+
+2025-08-24  fcd77ca
+	* Should enforce family_spec for 'destroy map' and 'delete map'
+	  Also error on 'add map' if no family_spec given
+
+2025-08-24  68dee67
+	* 'add counter filter <name>' was missing in `add-counter.tp.nft` unit test file.
+
+2025-08-24  2a09a8a
+	* 'get' is an active kernel-modifying state-changing command; it is impossible by design to do syntax checking of 'get', so moved it to 'z-active-get.*.nft'
+
+2025-08-24  fb342fe
+	* 'flush meter' is an invalid command (parser-OK, scanner-rejected)
+
+2025-08-24  865b446
+	* 'export json' got obsoleted; so did 'export vm json'.
+	  Use 'nft -j list ruleset' instead.
+
+2025-08-24  fe17883
+	* polish 'element', 'add element', and table_block 'element'; update related unit test files
+
+2025-08-23  d22876a
+	* polish 'delete table' and its unit test files
+
+2025-08-23  5a02f79
+	* polish table_block 'quota'
+
+2025-08-23  cb3928a
+	* Corner case of mandatory ';' semicolon after the quota_block ending '}' delimiter, if all on the same one-liner statement-commmand.
+
+2025-08-23  e192e53
+	* Finish 'add quota', et al. Use common group names for 'delete'/'destroy' top-level command for 'counter', 'secmark', 'quota', and 'synproxy'.
+	  Removed 'quota' as a top-level command. ('add quota' is ok)
+	  added some more error conditions.
+	  Removed predefined 'last' identifier from 'add quota'
+	  TODO: @nft_c_quota_config not finished.
+
+2025-08-23  ecead99
+	* Tighten 'delete quota' and 'delete secmark'
+	  Moved 'secmark.*.nft' to 'z-secmark.*.nft' so that last set of
+	  unit test files can fail (after checking all other unit test files).
+
+2025-08-23  ef5c5a9
+	* Removed pre-defined 'last' identifier and 'handle' from:
+	  'add table <identifier>'
+	  'add chain <identifier>'
+	  'delete chain <identifier>'
+	  'delete table <identifier>'
+
+2025-08-22  d65aff0
+	* Removed 'limit' as a top-level command, and 'as a table_block statement; 'limit' is strictly rule statement/expression. But 'create limit' is allowed (and an outlier).
+
+2025-08-22  c824240
+	* Removed 'ct' as a top-level command, and 'as a table_block statement; 'ct' is strictly rule statement/expression.
+
+2025-08-22  7cfa901
+	* 'create synproxy' isn't available to 'arp' or 'netdev' family_spec.
+
+2025-08-22  b215254
+	* Removed 'delete counter'/'destroy counter', parseable, but denied at scanner.c time.
+
+2025-08-21  c51a7ce
+	* Test common_block.
+
+2025-08-21  a26fae3
+	* Test the chain hook/type for inet family.
+
+2025-08-21  aa5293a
+	* Bridging requires modules loading into Linux kernel (DEFERRED).
+
+2025-08-21  4acd881
+	* packets and [km]bytes are always lowercase.
+
+2025-08-21  284df29
+	* Added chain-type-hook test cases for 'netdev' family-spec.
+
+2025-08-21  270b05b
+	* Add 'egress' to chain-hook.
+
+2025-08-21  5829c90
+	* Do not support 'add <table_id>'
+	  Also highlight named priority level in chain_block hook-type.
+
+2025-08-19  af93733
+	* 'add chain'/'chain' now works.
+
+2025-08-18  0d7d978
+	* First pass of passing-syntax.nft
+	  Made by simply doing:
+	  cat tp/*.nft > passing-syntax.nft
+
+2025-08-18  a26c99b
+	* Run 'set'/'add set' command thru nft v1.1.4 syntax checker (CLI option -c). Update corpus add-set.* files, by redistributing test data amongst 4-states (TP, TN, FP, FN).
+
+2025-08-17  dc539ed
+	* Run 'map'/'add map' command thru nft v1.1.4 syntax checker (CLI option -c). Update corpus add-map.* files
+
+2025-08-17  d0d0970
+	* Restored 'add flowtable' command from an older commit.
+
+2025-08-17  f5a09a4
+	* Run 'flowtable' thru nft v1.1.4 syntax checker (CLI option -c). Update corpus add-flowtables.* files
+
+2025-08-17  afc3472
+	* Finished 3rd nesting support for inside nested table-chain blocks.
+
+2025-08-17  c7a2d3e
+	* Proper true-positive for add-chains.tp.nft test corpus file.
+
+2025-08-16  fb727eb
+	* Added 'test', 'check', 'highlight', and 'lint' to Makefiles.
+	  Clean up add-chain.tp.nft some more; added 1 to true-negative variant.
+
+2025-08-16  02ae8fe
+	* Added 'make test' in tests/Makefile for true positive ONLY.
+	  Start cleaning up add-chain for actual `nft -c -f <file>` validation by relocating faulty syntax toward non-true-positive subdirectories
+
+2025-08-15  0dd207f
+	* Introducing 4-part TP/FP/TN/FN test corpus
+
+2025-08-12  989926e
+	* tighen up syntax for 'table'/'add table'; 'last' is not used at that table 'identifier'.
+
+2025-08-12  fc30e8f
+	* Rework identifier and error syntax highlighting (with ChatGPT guidance).
+	  Also transferred many examples from add-tables.nft outward to their respective tests file, simplifying add-tables to be about only 'table'
+
+2025-08-10  243f316
+	* Initial foray into 'rule'->'rule_alloc'->'stmt'.
+	  Suspended to redirect work toward removal of standalone 'table my_table_id' support (quite intensive).
+	  Note: Only way to add a table is 'add table my_table_id'.  No implicit add-table possible.
+	  This means, TWO different table keyword handlers, and not through a shared Vimscript syntax group name.
+
+2025-08-09  f20a5d5
+	* 'add flowtable' and 'add table T { flowtable { } }'; some minor fixes
+
+2025-08-09  b37d930
+	* table-block/connlimit_block completed.
+	  'table T { ct CT { protocol tcp dport 23 size 123 timeout 15h l3proto netdev } }'
+
+2025-08-08  daf3dc6
+	* table-block/set-block/quota completed.
+
+2025-08-08  a17a65d
+	* Completed 'limit', in all blocks.
+
+2025-08-08  97c4114
+	* 'add limit', 'table-block/limit-block' integrated
+
+2025-08-08  d27d8f0
+	* 'table { chain {' all but 'rule' integrated.
+	  TODO: table-chain-rule
+
+2025-08-07  781ded3
+	* 'table T { flags ... }' and 'table T { comment ... }'
+
+2025-08-06  681f4ec
+	* Added 'counter' to 'add rule'; covers 'counter name' too
+
+2025-08-06  3b2074e
+	* Added 'counter' to stmt; covers 'counter name' too
+
+2025-08-06  29396e7
+	* 'meta' statements is completed.
+
+2025-08-06  716fc7e
+	* set operators for 'meta'
+	  Completed on iif, iifname, iiftype, oif, oifname, oiftype, ibriport, obriport, ibrname, obrname, pkttype, ipsec, protocol, priority, and secmark.
+	  Task remaining on cpu, time, day, hour, and cgroup meta keys.
+
+2025-08-06  35152c9
+	* Added prefix 'not' to 'meta'
+
+2025-08-06  4c8cbfc
+	* Completed 'meta priority'
+
+2025-08-06  a744ec2
+	* 'meta protocol' completed.
+	  added support to 'meta protocol' for operators; discrete, identifier, and set-wise.
+
+2025-08-05  9f7424d
+	* 'elements' completed, 'meta' partially completed.
+	  'meta secmark' remaining.
+
+2025-08-02  16843b0
+	* Added internal keywords: 'nfproto', 'l4proto'
+
+2025-08-01  99e3eb3
+	* 'verdict_stmt', 'meter_stmt', 'meta_stmt' introduced.
+
+2025-08-01  035fa92
+	* List keywords first found in the 'rule' nonterminal of parser_bison.y.
+
+2025-08-01  d8e7e29
+	* make a list of keywords that are first found in the 'rule' nonterminal of parser_bison.y.
+
+2025-07-30  c1e72f4
+	* Introduced '[add] limit'] chain' command.
+
+2025-07-30  734653a
+	* Introduced '[add] limit' command.
+
+2025-07-30  b34b299
+	* Introduced '[add] table' and '[add] chain' command.
+
+2025-07-30  bf4e8fd
+	* Introduced '[add] secmark' command.
+
+2025-07-30  00d1aa2
+	* Introduced '[add] set' command.
+
+2025-07-30  7988b85
+	* Introduced '[add] map' command.
+
+2025-07-30  4899ad6
+	* Introduced 'quota' command.
+
+2025-07-30  cca93ea
+	* Introduced 'limit' command.
+
+2025-07-30  01c4e41
+	* Introduced 'reset' command.
+
+2025-07-30  0553ef8
+	* Introduced 'rename' command.
+
+2025-07-30  bc00de3
+	* Introduced 'insert' command.
+
+2025-07-30  b63f470
+	* Introduced 'import'/'export' command.
+	  Deleted base_cmd_export_cmd_cmd.vim, base_cmd_import_cmd.vim
+
+2025-07-30  82815b4
+	* Completed 'create' command.
+	  Deleted base_cmd_add_create_cmd
+
+2025-07-30  108d4b0
+	* Completed 'ct', 'flush', 'get' command.
+	  Deleted base_cmd_add_ct_cmd, base_cmd_flush_cmd.vim, base_cmd_get_cmd
+
+2025-07-30  52cc565
+	* Completed 'list' command.
+	  Deleted base_cmd_add_rule_cmd, base_cmd_list_cmd.vim
+
+2025-07-30  d548c2e
+	* Introduced 'rule', 'add rule'.
+	  Also implicit rule 'add table_id chain_id'
+	  and another implicit rule 'table_id chain_id'
+
+2025-07-30  501f124
+	* Introduced 'replace_cmd'.
+	  TODO: Needs payload_stmt (construct the first-lexical map; for use by nft_replace_cmd_keyword_rule_ruleid_spec_chain_spec_table_spec_handle_id)
+
+2025-07-30  9121db4
+	* completed 'monitor' command.
+	  deleted base_cmd_monitor_cmd.vim (empty file)
+
+2025-07-30  c50be90
+	* finished '[add] element'
+
+2025-07-30  51adfe0
+	* Add 'verdict_expr' to 'add element's map value'
+	  Relocate 'elements = { 1.2.3.4 : acce[t' to add-set.nft, due to verdict_stmt not available during 'add element'
+
+2025-07-29  898188f
+	* 'add element' only takes map key-value; it will not take an anonymous set (that occurs in 'rule'->set_expr, not 'add element')
+
+2025-07-29  ca211a8
+	* added more testcases for:
+	  'add set T C { elements= };'
+	  'element ip filter blocked_ips { 10.0.0.0/24, 8.8.8.8 timeout 10m comment "temporary host" }''
+	  'element ip filter service_map { 1.2.3.4 : accept, 5.6.7.8 timeout 30s : drop comment "spam host" }'
+
+2025-07-29  0ee5fed
+	* 'element'/'add element' mostly done.
+	  Updated TODO to finish the first-lexical map for nft_add_cmd_keyword_element_set_block_expr_set_expr group.
+
+2025-07-29  0ecdf28
+	* More error enhancements for 'destroy' and 'delete'.
+	  Still awaiting 'delete chain' vs. 'destroy chain' ...
+	  deleted base_cmd_describe_cmd.vim and base_cmd_undefine_cmd.vim as empty file (got integrated into nftables.vim)
+	  Think about '[add] element' command.
+
+2025-07-29  7649148
+	* Completed 'counter' and 'add counter' command, with its 'counter_block' nonterminal.
+
+2025-07-29  c152a01
+	* Deleted synproxy_stmt.vim as obsoleted and integrated into nftables.vim.
+
+2025-07-29  f02a3da
+	* Completed the 'add synproxy' 'synproxy_block',
+	  Fixed 'synproxyTableId' error highlight.
+
+2025-07-29  929a068
+	* Completed the 'add synproxy' 'synproxy_config',
+
+2025-07-29  265e0c3
+	* Complete the first-lexical token, to include 'strict_family_spec' as well.
+	  Start 'synproxy' integration.
+
+2025-07-29  625e85b
+	* added 'base_cmd' DESCRIBE
+
+2025-07-29  f2b41b1
+	* Filled out 'flowtable_expr' inside ''flowtable_block' non-terminals
+
+2025-07-29  672748d
+	* Filled out 'flowtable_block' non-terminals
+
+2025-07-29  b3d2a3e
+	* extend 'common_block' to support mapped key-value of '1:*'.
+
+2025-07-29  6448fbe
+	* '[add] flowtable' but without the flowtable_block.
+
+2025-07-28  de31a25
+	* Got all the 'define'/'undefine' rhs_expr, including for set/map.
+
+2025-07-28  66714ef
+	* Got all the 'define'/'undefine' rhs_expr, except for set/map.
+
+2025-07-25  6f8ddd9
+	* Add nft_Error to 'line'
+
+2025-07-25  6873ee1
+	* Improve full-line comment line to also include inline comment as well.
+	  Use 'contains=NONE' to prevent any other group from being used.
+	  This is the 2nd match statement NOT HAVING a 'contained' option.
+
+2025-07-25  6be7c2e
+	* leverage the reuse of a group name to conditionally highlight only the 'last' word found in identifiers, and highlight those as a nftHL_Keyword (via Tag color).

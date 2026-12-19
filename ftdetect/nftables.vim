@@ -1,3 +1,28 @@
+" Vim filetype detection for nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-07-25
+" Last Change:  2026-06-03
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/ftdetect
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         nftables.vim
+" Directory:    ftdetect/
+" Included by:  n/a (Vim runtime)
+" Syntime:      n/a
+"
+" Description:
+"   Filetype detection for nftables configuration files.
+"
+" Warnings:
+"   - Keep autocmd definitions inside the `nftables` augroup with `autocmd!`.
+"
+" Vim Developer Notes:
+"   - Use `setfiletype` so an explicit filetype is not overridden.
+"
+
 " ~/.vim/ftdetect/nftables.vim
 " Filetype detection for nftables files
 " Detects files with .nft or nftables.conf extensions, or those with a #!/bin/nft shebang

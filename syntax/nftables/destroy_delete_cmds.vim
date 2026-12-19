@@ -1,6 +1,41 @@
-" File: destroy_delete_cmds.vim
-" Directory: custom/nftables/
+" Vim syntax file for destroy_delete_cmds in nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-10-01
+" Last Change:  2026-12-11
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/syntax/nftables
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         destroy_delete_cmds.vim
+" Directory:    syntax/nftables/
+" Included by:  syntax/nftables.vim
+" Syntime:      n/a
 "
+" Description:
+"   Vim syntax rules for the nftables destroy delete cmds semantic element.
+"
+" Warnings:
+"   - Do not use 'containedin=', computationally expensive.
+"   - Do not add inline comments using a double-quote, it alters patterns.
+"   - Do not use 'keepend' except in the most innermost region blocks.
+"   - 'to', 'set', 'name' keywords ALL GOES thru `stmt_expr`
+"   - map_stmt_expr is semantic, not the TOKEN/keyword 'map'
+"
+" Vim Developer Notes:
+"   - always add '\v' to any OR-combo list in `syntax match`
+"   - place 'contained' keywords at EOL
+"   - strongly discourage use '?' in `match` statements, make multiple match statements
+"   - 'contains=' ordering MATTERS in `cluster` statements
+"   - inner-'region' benefits from 'keepend', not outer-regions.
+"   - ordering: between 'contains=' and 'nextgroup=', first one wins
+"   - ordering: within 'contains=' and 'nextgroup=', last one wins
+"   - no trailing commas allowed in 'contains=' / 'nextgroup=' lists
+"   - consider relocating inner_inet_expr to after th_hdr_expr
+"   - pair the 'highlight link'/'syntax match' together, in that order for minimal CPU burn and maximum maintainability
+"
+
 let s:destroy_delete_cmds_list_filepaths_semantic_early = []
 let s:destroy_delete_cmds_list_filepaths_semantic_later = []
 
@@ -433,12 +468,22 @@ syn match nft_base_cmd_destroy_delete_cmds_keyword_synproxy '\vsynproxy\ze[ \t]'
 \    nft_UnexpectedEOS,
 \    nft_Error
 
+hi link   nft_base_cmd_destroy_delete_cmds_keyword_tunnel nftHL_Statement
+syn match nft_base_cmd_destroy_delete_cmds_keyword_tunnel '\vtunnel\ze[ \t]' skipwhite contained
+\ nextgroup=
+\    nft_delete_cmd_obj_or_id_spec_obj_spec_table_spec_family_spec_family_spec_explicit,
+\    nft_delete_cmd_obj_or_id_spec_obj_spec_table_spec_identifier,
+\    nft_UnexpectedSemicolon,
+\    nft_UnexpectedEOS,
+\    nft_Error
+
 
 " 'delete'->base_cmd->line
 hi link   nft_base_cmd_keyword_delete nftHL_Command
 syn match nft_base_cmd_keyword_delete '\vdelete\ze[ \t]' skipwhite contained
 \ nextgroup=
 \    nft_base_cmd_destroy_delete_cmds_keyword_flowtable,
+\    nft_base_cmd_destroy_delete_cmds_keyword_tunnel,
 \    nft_base_cmd_destroy_delete_cmds_keyword_synproxy,
 \    nft_base_cmd_destroy_delete_cmds_keyword_elements,
 \    nft_base_cmd_delete_cmd_keyword_chain,
@@ -459,6 +504,7 @@ hi link   nft_base_cmd_keyword_destroy nftHL_Command
 syn match nft_base_cmd_keyword_destroy '\vdestroy\ze[ \t]' skipwhite contained
 \ nextgroup=
 \    nft_base_cmd_destroy_delete_cmds_keyword_flowtable,
+\    nft_base_cmd_destroy_delete_cmds_keyword_tunnel,
 \    nft_base_cmd_destroy_delete_cmds_keyword_synproxy,
 \    nft_base_cmd_destroy_delete_cmds_keyword_elements,
 \    nft_base_cmd_destroy_cmd_keyword_chain,

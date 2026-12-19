@@ -1,17 +1,51 @@
-" File: stmt_ip6.vim
-" Directory: custom/nftables/
-" The actual start of 'stmt' statements for 'ip6', not run-on expression
+" Vim syntax file for stmt_ip6 in nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-10-04
+" Last Change:  2026-11-01
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/syntax/nftables/table/chain/stmt
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         stmt_ip6.vim
+" Directory:    syntax/nftables/table/chain/stmt/
+" Included by:  syntax/nftables/table/chain/stmt.vim
+" Syntime:      n/a
 "
+" Description:
+"   Vim syntax rules for the nftables statement ip6 semantic element.
+"
+" Warnings:
+"   - Do not use 'containedin=', computationally expensive.
+"   - Do not add inline comments using a double-quote, it alters patterns.
+"   - Do not use 'keepend' except in the most innermost region blocks.
+"   - 'to', 'set', 'name' keywords ALL GOES thru `stmt_expr`
+"   - map_stmt_expr is semantic, not the TOKEN/keyword 'map'
+"
+" Vim Developer Notes:
+"   - always add '\v' to any OR-combo list in `syntax match`
+"   - place 'contained' keywords at EOL
+"   - strongly discourage use '?' in `match` statements, make multiple match statements
+"   - 'contains=' ordering MATTERS in `cluster` statements
+"   - inner-'region' benefits from 'keepend', not outer-regions.
+"   - ordering: between 'contains=' and 'nextgroup=', first one wins
+"   - ordering: within 'contains=' and 'nextgroup=', last one wins
+"   - no trailing commas allowed in 'contains=' / 'nextgroup=' lists
+"   - consider relocating inner_inet_expr to after th_hdr_expr
+"   - pair the 'highlight link'/'syntax match' together, in that order for minimal CPU burn and maximum maintainability
+"
+" Additional Notes:
+" The actual start of 'stmt' statements for 'ip6', not run-on expression
 "  The 'ip6' keyword is the focus here within this file
 "  (and not the 'payload_expr' semantic action that it appears to emulate).
-"
 "    - payload_stmt is a write and has a 'set' keyword
 "    - primary_expr (includes payload_expr) is a read-only
 "    - payload_stmt_expr is may be surrounded by parenthesis
 ""
 " For expression, see 'ip6_expr.vim'
-"
 "  By staying true to LL(1) (or keyword-centric, we avoid clashes by semantic actions)
+"
 
 let s:stmt_ip6_list_filepaths_semantic_early = []
 let s:stmt_ip6_list_filepaths_semantic_later = []

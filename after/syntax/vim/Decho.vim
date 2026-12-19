@@ -1,3 +1,28 @@
+" Vim syntax additions for Decho debugging in the Vim filetype
+" Language:     Vim script
+" Maintainer:   Charles E. Campbell
+" Revision:     1a
+" Initial Date: 2025-11-03
+" Last Change:  2025-11-03
+" Filenames:    *.vim
+" Location:     https://github.com/egberts/vim-syntax-nftables/after/syntax/vim
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         Decho.vim
+" Directory:    after/syntax/vim/
+" Included by:  n/a
+" Syntime:      n/a
+"
+" Description:
+"   Vendored Vim syntax additions for the Decho debugging plugin.
+"
+" Warnings:
+"   - Vendored file; keep in sync with upstream Decho.
+"
+" Vim Developer Notes:
+"   - Preserve upstream formatting and behavior.
+"
+
 " Decho.vim
 "   Author: Charles E. Campbell
 "   Date:   Apr 18, 2012 - Sep 28, 2018

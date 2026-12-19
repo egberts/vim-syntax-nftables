@@ -2,15 +2,19 @@
 " Language:     nftables configuration file
 " Maintainer:   egberts <egberts@github.com>
 " Revision:     1.1
-" Initial Date: 2020-04-24
-" Last Change:  2025-01-19
+" Initial Date: 2025-09-24
+" Last Change:  2026-11-01
 " Filenames:    nftables.conf, *.nft
 " Location:     https://github.com/egberts/vim-syntax-nftables/syntax/nftables
 " License:      MIT license
 " Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         common_block.vim
+" Directory:    syntax/nftables/
+" Included by:  syntax/nftables.vim
 " Syntime:      ~x.xxs (tested 2025-0x-xx)
 "
 " Description:
+"   Vim syntax rules for the nftables common block semantic element.
 "
 " Warnings:
 "   - Do not use 'containedin=', computationally expensive.

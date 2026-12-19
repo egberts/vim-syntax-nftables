@@ -1,0 +1,53 @@
+#!/usr/sbin/nft -f
+# File: tunnel.tp.nft
+# Description: A test NFT file to exercise 'tunnel' Vim syntax highlightings.
+#
+# base_cmd tunnel_cmd
+# nft_line/nft_base_cmd/nft_add_cmd/'tunnel'
+#
+################################################################################
+# true positive test
+################################################################################
+
+table inet filter {
+  tunnel tun0 {
+    id 42
+    ip saddr 192.0.2.1
+    ip daddr 198.51.100.2
+    ip6 saddr 2001:db8::1
+    ip6 daddr 2001:db8::2
+    sport 4789
+    dport 4789
+    ttl 64
+    tos 16
+    erspan {
+      version 1
+      index 1
+      direction ingress
+      id 7
+    }
+    vxlan {
+      gbp 1
+    }
+    geneve {
+      class 0xffff
+      opt-type 1
+      data 00:01:02:03
+    }
+  }
+  chain input {
+    type filter hook input priority 0; policy accept;
+    tunnel id 42 accept
+    tunnel path vxlan0 accept
+    tunnel id == 42 accept
+    tunnel name tun0 counter
+  }
+}
+#   Bison: TUNNEL obj_spec tunnel_obj '{' tunnel_block '}' close_scope_tunnel
+add tunnel inet filter tun1 { id 1 }
+tunnel inet filter tun3 { id 3 }
+create tunnel inet filter tun2 { id 2 }
+delete tunnel inet filter tun1
+destroy tunnel inet filter tun2
+list tunnel inet filter tun0
+list tunnels inet

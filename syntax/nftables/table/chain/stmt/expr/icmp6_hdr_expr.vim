@@ -1,16 +1,45 @@
-" File: icmp6_hdr_expr.vim
+" Vim syntax file for icmp6_hdr_expr in nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-10-18
+" Last Change:  2026-06-04
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/syntax/nftables/table/chain/stmt/expr
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         icmp6_hdr_expr.vim
+" Directory:    syntax/nftables/table/chain/stmt/expr/
+" Included by:  syntax/nftables/table/chain/stmt/expr.vim
+" Syntime:      n/a
 "
-" Called by: payload_expr
-" Called by: inner_inet_expr
-" File: icmp6_hdr_expr.vim
-" Directory: custom/nftables/
+" Description:
+"   Vim syntax rules for the nftables icmp6 header expression semantic element.
+"
+" Warnings:
+"   - Do not use 'containedin=', computationally expensive.
+"   - Do not add inline comments using a double-quote, it alters patterns.
+"   - Do not use 'keepend' except in the most innermost region blocks.
+"   - 'to', 'set', 'name' keywords ALL GOES thru `stmt_expr`
+"   - map_stmt_expr is semantic, not the TOKEN/keyword 'map'
+"
+" Vim Developer Notes:
+"   - always add '\v' to any OR-combo list in `syntax match`
+"   - place 'contained' keywords at EOL
+"   - strongly discourage use '?' in `match` statements, make multiple match statements
+"   - 'contains=' ordering MATTERS in `cluster` statements
+"   - inner-'region' benefits from 'keepend', not outer-regions.
+"   - ordering: between 'contains=' and 'nextgroup=', first one wins
+"   - ordering: within 'contains=' and 'nextgroup=', last one wins
+"   - no trailing commas allowed in 'contains=' / 'nextgroup=' lists
+"   - consider relocating inner_inet_expr to after th_hdr_expr
+"   - pair the 'highlight link'/'syntax match' together, in that order for minimal CPU burn and maximum maintainability
+"
+" Additional Notes:
 " The actual start of 'stmt' statements for starting 'icmpv6' token/keyword
-"
 "  The 'icmpv6' keyword is the focus here within this file
 "  (and not the 'payload_expr' semantic action that it appears to emulate).
-"
 " Some overlays for 'icmpv6' keywords as the token opener of statements are:
-"
 "    - keyword_expr (simplest 'icmpv6')
 "    - payload_stmt is a write and has a 'set' keyword
 "    - primary_expr (includes payload_expr) is a read-only  ('icmpv6 protocol icmpv6')
@@ -18,18 +47,14 @@
 "    - concat_stmt_expr is this 'glueless' run-on of 'primary_stmt_expr' together.
 "    - payload_stmt_expr is may be surrounded by parenthesis during 'glueless'
 "          concat_stmt_expr chaining, e.g., 'icmpv6 protocol icmpv6 (icmpv6 type echo-request)'
-"
 " For expression, see 'icmpv6_expr.vim'
-"
 " stmt
 " └── expr_stmt
 "      └── expr
 "           └── primary_expr
 "                └── payload_expr
 "                     └── icmp6_hdr_expr
-"
 "  By staying true to LL(1) (or keyword-centric, we avoid clashes by semantic actions)
-"
 " ✅ Predefined ICMPv6 type enums (nftables v1.1.4)
 " Symbolic name	Type value	Description
 " destination-unreachable	1	Destination Unreachable
@@ -52,11 +77,8 @@
 " mldv2-listener-report	143	Multicast Listener Report v2
 " extended-echo-request	160	Extended Echo Request
 " extended-echo-reply	161	Extended Echo Reply
-"
 " (Aliases like neighbor-* and neighbour-* are both accepted depending on nftables build options.)
-"
 " All values come from the Linux kernel headers (include/uapi/linux/icmpv6.h) and corresponding RFCs (4443, 4861, 8335, etc.).
-"
 " Type 1 — Destination Unreachable
 " Symbolic name	Code	Meaning
 " no-route	0	No route to destination
@@ -68,7 +90,7 @@
 " reject-route	6	Reject route to destination
 " source-routing-failed	7	Error in Source Routing Header
 "
-"
+
 let s:icmp6_hdr_expr_list_filepaths_semantic_early = []
 let s:icmp6_hdr_expr_list_filepaths_semantic_later = []
 

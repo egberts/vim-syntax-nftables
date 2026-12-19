@@ -1,6 +1,41 @@
-" File: list_cmd.vim
-" Directory: custom/nftables/
+" Vim syntax file for list_cmd in nftables configuration file
+" Language:     nftables configuration file
+" Maintainer:   egberts <egberts@github.com>
+" Revision:     1.1
+" Initial Date: 2025-10-01
+" Last Change:  2026-12-11
+" Filenames:    nftables.conf, *.nft
+" Location:     https://github.com/egberts/vim-syntax-nftables/syntax/nftables
+" License:      MIT license
+" Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         list_cmd.vim
+" Directory:    syntax/nftables/
+" Included by:  syntax/nftables.vim
+" Syntime:      n/a
 "
+" Description:
+"   Vim syntax rules for the nftables list command semantic element.
+"
+" Warnings:
+"   - Do not use 'containedin=', computationally expensive.
+"   - Do not add inline comments using a double-quote, it alters patterns.
+"   - Do not use 'keepend' except in the most innermost region blocks.
+"   - 'to', 'set', 'name' keywords ALL GOES thru `stmt_expr`
+"   - map_stmt_expr is semantic, not the TOKEN/keyword 'map'
+"
+" Vim Developer Notes:
+"   - always add '\v' to any OR-combo list in `syntax match`
+"   - place 'contained' keywords at EOL
+"   - strongly discourage use '?' in `match` statements, make multiple match statements
+"   - 'contains=' ordering MATTERS in `cluster` statements
+"   - inner-'region' benefits from 'keepend', not outer-regions.
+"   - ordering: between 'contains=' and 'nextgroup=', first one wins
+"   - ordering: within 'contains=' and 'nextgroup=', last one wins
+"   - no trailing commas allowed in 'contains=' / 'nextgroup=' lists
+"   - consider relocating inner_inet_expr to after th_hdr_expr
+"   - pair the 'highlight link'/'syntax match' together, in that order for minimal CPU burn and maximum maintainability
+"
+
 let s:list_cmd_list_filepaths_semantic_early = []
 let s:list_cmd_list_filepaths_semantic_later = []
 
@@ -148,9 +183,9 @@ syn match nft_list_cmd_keywords_sets_et_al_keyword_table "table" skipwhite conta
 \    nft_UnexpectedEOS,
 \    nft_Error
 
-" 'list' ('sets'|'counters'|'quotas'|'limits'|'secmarks'|'synproxys')
+" 'list' ('sets'|'counters'|'quotas'|'limits'|'secmarks'|'synproxys'|'tunnels')
 hi link   nft_base_cmd_list_keywords_sets_et_al_end nftHL_Substatement
-syn match nft_base_cmd_list_keywords_sets_et_al_end "\v(sets|counters|quotas|limits|synproxys)" skipwhite contained
+syn match nft_base_cmd_list_keywords_sets_et_al_end "\v(sets|counters|quotas|limits|synproxys|tunnels)" skipwhite contained
 \ nextgroup=
 \    nft_list_cmd_keywords_sets_et_al_ruleset_spec,
 \    nft_list_cmd_keywords_sets_et_al_keyword_table
@@ -187,9 +222,10 @@ syn cluster nft_c_list_cmd_set_spec_end
 \    nft_list_set_table_spec_identifier_string,
 \    nft_list_set_spec_family_spec_explicit
 
-" 'list' ('counter'|'quota'|'limit'|'secmark'|'synproxy') obj_spec
+" 'list' ('counter'|'quota'|'limit'|'secmark'|'synproxy'|'tunnel') obj_spec
 hi link   nft_list_cmd_keywords_counter_et_al_obj_spec nftHL_Statement
-syn match nft_list_cmd_keywords_counter_et_al_obj_spec "\v(counter|quota|limit|secmark|synproxy)\ze(\s|$)" skipwhite contained
+# syn match nft_list_cmd_keywords_counter_et_al_obj_spec "\v(counter|quota|limit|secmark|synproxy)\ze(\s|$)" skipwhite contained
+syn match nft_list_cmd_keywords_counter_et_al_obj_spec "\v(counter|quota|limit|secmark|synproxy|tunnel)\ze " skipwhite contained
 \ nextgroup=
 \    @nft_c_list_cmd_set_spec_end,
 \    nft_UnexpectedSemicolon,
@@ -570,6 +606,39 @@ syn match nft_base_cmd_list_keyword_counter "counter" skipwhite contained
 \    nft_list_cmd_keyword_counter_family_spec_explicit,
 \    nft_list_cmd_keyword_counter_table_identifier
 
+" 'list' 'tunnel' obj_spec
+hi link   nft_list_cmd_keyword_tunnel_obj_spec_identifier nftHL_Identifier
+syn match nft_list_cmd_keyword_tunnel_obj_spec_identifier "\v[a-zA-Z][a-zA-Z0-9_\-]{0,63}" skipwhite contained
+\ nextgroup=
+\    nft_Semicolon,
+\    nft_EOS,
+\    nft_Error
+
+hi link   nft_list_cmd_keyword_tunnel_table_identifier nftHL_Identifier
+syn match nft_list_cmd_keyword_tunnel_table_identifier "\v[a-zA-Z][a-zA-Z0-9_\-]{0,63}" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_tunnel_obj_spec_identifier,
+\    nft_Semicolon,
+\    nft_Error
+
+" 'list' 'tunnel' 'ip6'
+" family_spec_explicit->family_spec->ruleset_spec->basehook_spec->'tunnel'->list_cmd->'list'->base_cmd->line
+hi link   nft_list_cmd_keyword_tunnel_family_spec_explicit nftHL_Family
+syn match nft_list_cmd_keyword_tunnel_family_spec_explicit "\v(bridge|netdev|inet|arp|ip6|ip)" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_tunnel_table_identifier,
+\    nft_UnexpectedSemicolon,
+\    nft_UnexpectedEOS,
+\    nft_Error
+
+" 'list' 'tunnel'
+" 'tunnel'->list_cmd->'list'->base_cmd->line
+hi link   nft_base_cmd_list_keyword_tunnel nftHL_Statement
+syn match nft_base_cmd_list_keyword_tunnel "\vtunnel\ze[ \t]" skipwhite contained
+\ nextgroup=
+\    nft_list_cmd_keyword_tunnel_family_spec_explicit,
+\    nft_list_cmd_keyword_tunnel_table_identifier
+
 " 'list'->base_cmd->line
 hi link   nft_base_cmd_keyword_list nftHL_Command
 syn match nft_base_cmd_keyword_list "list" skipwhite contained
@@ -583,6 +652,7 @@ syn match nft_base_cmd_keyword_list "list" skipwhite contained
 \    nft_base_cmd_list_keyword_flowtable,
 \    nft_list_cmd_keywords_counter_et_al_obj_spec,
 \    nft_base_cmd_list_keyword_counter,
+\    nft_base_cmd_list_keyword_tunnel,
 \    nft_base_cmd_list_keyword_flow,
 \    nft_base_cmd_list_keyword_ct,
 \    nft_base_cmd_list_keyword_hooks,

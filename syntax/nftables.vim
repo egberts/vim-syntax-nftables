@@ -1,15 +1,17 @@
-"
-" File: ~/.vim/syntax/nftables.vim
 " Vim syntax file for nftables configuration file
 " Language:     nftables configuration file
 " Maintainer:   egberts <egberts@github.com>
 " Revision:     1.4.0015
-" Initial Date: 2020-04-24
-" Last Change:  2025-11-03
+" Initial Date: 2025-07-25
+" Last Change:  2026-12-11
 " Filenames:    nftables.conf, *.nft
-" Location:     https://github.com/egberts/vim-syntax-nftables
+" Location:     https://github.com/egberts/vim-syntax-nftables/syntax
 " License:      MIT license
 " Bug Report:   https://github.com/egberts/vim-syntax-nftables/issues
+" File:         nftables.vim
+" Directory:    syntax/
+" Included by:  n/a (Vim runtime)
+" Syntime:      n/a
 "
 " Description:
 "     nftables.vim is a nftables v1.1.4 Vimscript syntax file.
@@ -46,13 +48,11 @@
 "    b:current_syntax
 "
 " To turn debug in one of three ways:
-"
 "    - `vi --cmd 'let nft_debug=1' /etc/nftables.conf`
 "    - insert `let nft_debug=1` into ~/.vimrc
 "    - tweak nft_debug in syntax/nftables.vim
 "
 " To change colorization in one of three ways:
-"
 "    - vim --cmd 'colorscheme "navajo"'
 "    - insert 'let nft_colorscheme="navajo" into your ~/.vimrc
 "    - tweak nft_colorscheme in syntax/nftables.vim
@@ -138,6 +138,7 @@
 "       ftplugin/nftables.vim
 "       indent/nftables.vim
 "       syntax/nftables/*"
+"
 
 " Double-check for syntax loading to prevent conflicts.
 " Early exit if syntax is already loaded to prevent redefinition.
@@ -146,7 +147,7 @@ scriptencoding utf-8
 set redrawtime=10000
 
 if exists("g:nftables_profile")
-  echom "g:nftables_profile enabled."
+  " call nftables#syntax#log('DEBUG', 'g:nftables_profile enabled.')
   " syntime clear
   syntime on
 endif
@@ -943,6 +944,7 @@ syn match nft_line '^\v\s{0,63}'
 \ nextgroup=
 \    nft_base_cmd_keyword_describe,
 \    nft_common_block_keyword_redefine,
+\    nft_base_cmd_add_cmd_keyword_tunnel,
 \    nft_base_cmd_add_cmd_keyword_synproxy,
 \    nft_common_block_keyword_undefine,
 \    nft_base_cmd_add_cmd_keyword_counter,
